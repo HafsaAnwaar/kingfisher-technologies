@@ -2,6 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../app/theme-context'
 import { FEATURES, featurePath } from '../../content/features'
+import {
+  COMPANY_ICONS,
+  FEATURE_ICONS,
+  NavMenuIcon,
+  SOLUTION_ICONS,
+  lookupNavIcon,
+} from '../../content/nav-menu-icons'
 import { PLATFORM_MODULES, modulePath } from '../../content/platform-modules'
 import { PlatformModuleIcon } from '../../content/platform-module-icons'
 import { SOLUTIONS, solutionPath } from '../../content/solutions'
@@ -160,14 +167,23 @@ export function Navbar() {
         {mega === 'solutions' ? (
           <div className="lf-mega is-open" id="mega-solutions">
             <div className="lf-mega-grid">
-              {SOLUTIONS.map((s) => (
-                <Link key={s.slug} to={solutionPath(s.slug)} onClick={closeAll}>
-                  {s.name}
-                  <small>{s.tagline.slice(0, 72)}…</small>
-                </Link>
-              ))}
+              {SOLUTIONS.map((s) => {
+                const icon = lookupNavIcon(SOLUTION_ICONS, s.slug)
+                return (
+                  <Link key={s.slug} to={solutionPath(s.slug)} onClick={closeAll}>
+                    <span className="lf-mega-name">
+                      {icon ? <NavMenuIcon Icon={icon.Icon} color={icon.color} /> : null}
+                      {s.name}
+                    </span>
+                    <small>{s.tagline.slice(0, 72)}…</small>
+                  </Link>
+                )
+              })}
               <Link to="/solutions" onClick={closeAll}>
-                <strong>All solutions</strong>
+                <span className="lf-mega-name">
+                  <NavMenuIcon Icon={COMPANY_ICONS.solutions.Icon} color={COMPANY_ICONS.solutions.color} />
+                  <strong>All solutions</strong>
+                </span>
                 <small>Find your operator profile</small>
               </Link>
             </div>
@@ -179,27 +195,45 @@ export function Navbar() {
             <div className="lf-mega-grid">
               <div>
                 <h4>Capabilities</h4>
-                {FEATURES.slice(0, 5).map((f) => (
-                  <Link key={f.slug} to={featurePath(f.slug)} onClick={closeAll}>
-                    {f.name}
-                    <small>{f.tagline.slice(0, 64)}…</small>
-                  </Link>
-                ))}
+                {FEATURES.slice(0, 5).map((f) => {
+                  const icon = lookupNavIcon(FEATURE_ICONS, f.slug)
+                  return (
+                    <Link key={f.slug} to={featurePath(f.slug)} onClick={closeAll}>
+                      <span className="lf-mega-name">
+                        {icon ? <NavMenuIcon Icon={icon.Icon} color={icon.color} /> : null}
+                        {f.name}
+                      </span>
+                      <small>{f.tagline.slice(0, 64)}…</small>
+                    </Link>
+                  )
+                })}
               </div>
               <div>
                 <h4>More</h4>
-                {FEATURES.slice(5).map((f) => (
-                  <Link key={f.slug} to={featurePath(f.slug)} onClick={closeAll}>
-                    {f.name}
-                    <small>{f.tagline.slice(0, 64)}…</small>
-                  </Link>
-                ))}
+                {FEATURES.slice(5).map((f) => {
+                  const icon = lookupNavIcon(FEATURE_ICONS, f.slug)
+                  return (
+                    <Link key={f.slug} to={featurePath(f.slug)} onClick={closeAll}>
+                      <span className="lf-mega-name">
+                        {icon ? <NavMenuIcon Icon={icon.Icon} color={icon.color} /> : null}
+                        {f.name}
+                      </span>
+                      <small>{f.tagline.slice(0, 64)}…</small>
+                    </Link>
+                  )
+                })}
                 <Link to="/portals" onClick={closeAll}>
-                  <strong>Customer & vendor portals</strong>
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.portals.Icon} color={COMPANY_ICONS.portals.color} />
+                    <strong>Customer & vendor portals</strong>
+                  </span>
                   <small>Controlled collaboration</small>
                 </Link>
                 <Link to="/features" onClick={closeAll}>
-                  <strong>All features</strong>
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.features.Icon} color={COMPANY_ICONS.features.color} />
+                    <strong>All features</strong>
+                  </span>
                   <small>Capability map</small>
                 </Link>
               </div>
@@ -213,34 +247,55 @@ export function Navbar() {
               <div>
                 <h4>Company</h4>
                 <Link to="/about" onClick={closeAll}>
-                  About Us
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.about.Icon} color={COMPANY_ICONS.about.color} />
+                    About Us
+                  </span>
                   <small>Vision, mission, and values</small>
                 </Link>
                 <Link to="/customers" onClick={closeAll}>
-                  Customers
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.customers.Icon} color={COMPANY_ICONS.customers.color} />
+                    Customers
+                  </span>
                   <small>Operator outcomes</small>
                 </Link>
                 <Link to="/pricing" onClick={closeAll}>
-                  Pricing
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.pricing.Icon} color={COMPANY_ICONS.pricing.color} />
+                    Pricing
+                  </span>
                   <small>Plans and packaging</small>
                 </Link>
                 <Link to="/careers" onClick={closeAll}>
-                  Careers
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.careers.Icon} color={COMPANY_ICONS.careers.color} />
+                    Careers
+                  </span>
                   <small>Join the team</small>
                 </Link>
               </div>
               <div>
                 <h4>Resources</h4>
                 <Link to="/resources" onClick={closeAll}>
-                  Resources hub
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.resources.Icon} color={COMPANY_ICONS.resources.color} />
+                    Resources hub
+                  </span>
                   <small>Guides, insights, updates</small>
                 </Link>
                 <Link to="/resources/faq" onClick={closeAll}>
-                  FAQ
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.faq.Icon} color={COMPANY_ICONS.faq.color} />
+                    FAQ
+                  </span>
                   <small>Straight product answers</small>
                 </Link>
                 <Link to="/contact" onClick={closeAll}>
-                  Contact
+                  <span className="lf-mega-name">
+                    <NavMenuIcon Icon={COMPANY_ICONS.contact.Icon} color={COMPANY_ICONS.contact.color} />
+                    Contact
+                  </span>
                   <small>Demo, sales, support</small>
                 </Link>
               </div>
