@@ -1,6 +1,6 @@
 body{margin:0;background:#08091F}
 a{color:#A1A1B5}a:hover{color:#FFFFFF}
-.lf-page{background:#08091F;overflow-x:hidden;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;color:#FFFFFF;scroll-padding-top:108px}
+.lf-page{background:#08091F;overflow-x:clip;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#FFFFFF;scroll-padding-top:108px}
 sc-for,sc-if{display:contents}
 .lf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lf-wrap{position:relative;max-width:1320px;margin:0 auto;padding:0 40px}

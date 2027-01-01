@@ -1,21 +1,38 @@
-import type { CSSProperties } from 'react'
 import {
   Activity,
+  BadgeCheck,
   BarChart3,
+  Bell,
   BookOpen,
+  Boxes,
   Briefcase,
   Building2,
+  ChartColumn,
   CircleHelp,
   ClipboardCheck,
+  ClipboardList,
+  Container,
   CreditCard,
+  FilePenLine,
   FileText,
+  Files,
   Globe,
+  Handshake,
+  Layers,
   LayoutDashboard,
+  Link2,
   Mail,
+  MapPin,
   MessageSquare,
   Package,
   PanelsTopLeft,
+  Plane,
+  ReceiptText,
+  Scale,
   Shapes,
+  ShieldCheck,
+  Ship,
+  Stamp,
   Truck,
   UserCog,
   Users,
@@ -23,84 +40,75 @@ import {
   Warehouse,
   type LucideIcon,
 } from 'lucide-react'
-import { PLATFORM_MODULE_ICONS, type PlatformModuleIconDef } from './platform-module-icons'
 
-export type NavIconDef = PlatformModuleIconDef
-
-export const SOLUTION_ICONS: Record<string, NavIconDef> = {
-  'freight-forwarders': { Icon: Package, color: '#FF751F' },
-  'logistics-companies': { Icon: Globe, color: '#06B6D4' },
-  'nvocc-operators': { Icon: Building2, color: '#9333EA' },
-  'customs-brokers': { Icon: ClipboardCheck, color: '#0F766E' },
-  'cfs-warehouse': { Icon: Warehouse, color: '#0D9488' },
-  'importers-exporters': { Icon: Briefcase, color: '#CA8A04' },
-  transporters: { Icon: Truck, color: '#F97316' },
-  'courier-companies': { Icon: Package, color: '#E879F9' },
+/** The icon and colour of each menu destination, keyed by path. Same as on the live site. */
+export const MENU_ICONS: Record<string, { Icon: LucideIcon; color: string }> = {
+  '/platform/air-freight': { Icon: Plane, color: '#60A5FA' },
+  '/platform/sea-freight': { Icon: Ship, color: '#2DD4BF' },
+  '/platform/nvocc': { Icon: Building2, color: '#9333EA' },
+  '/platform/land-courier': { Icon: Truck, color: '#F97316' },
+  '/platform/customs': { Icon: ClipboardCheck, color: '#0F766E' },
+  '/platform/documentation': { Icon: FileText, color: '#FACC15' },
+  '/platform/warehouse': { Icon: Warehouse, color: '#0D9488' },
+  '/platform/general-trading': { Icon: Link2, color: '#7C3AED' },
+  '/platform/tracking': { Icon: Package, color: '#2DD4BF' },
+  '/platform/finance-accounts': { Icon: Wallet, color: '#059669' },
+  '/platform/reports': { Icon: BarChart3, color: '#DC2626' },
+  '/solutions/freight-forwarders': { Icon: Package, color: '#FF751F' },
+  '/solutions/logistics-companies': { Icon: Globe, color: '#06B6D4' },
+  '/solutions/nvocc-operators': { Icon: Building2, color: '#9333EA' },
+  '/solutions/customs-brokers': { Icon: ClipboardCheck, color: '#0F766E' },
+  '/solutions/cfs-warehouse': { Icon: Warehouse, color: '#0D9488' },
+  '/solutions/importers-exporters': { Icon: Briefcase, color: '#CA8A04' },
+  '/solutions/transporters': { Icon: Truck, color: '#F97316' },
+  '/solutions/courier-companies': { Icon: Package, color: '#E879F9' },
+  '/features/operations': { Icon: LayoutDashboard, color: '#FF751F' },
+  '/features/shipments': { Icon: Package, color: '#2DD4BF' },
+  '/features/quotations': { Icon: MessageSquare, color: '#818CF8' },
+  '/features/customers': { Icon: Users, color: '#E879F9' },
+  '/features/vendors': { Icon: Truck, color: '#D97706' },
+  '/features/documents': { Icon: FileText, color: '#FACC15' },
+  '/features/finance': { Icon: Wallet, color: '#059669' },
+  '/features/business-intelligence': { Icon: BarChart3, color: '#DC2626' },
+  '/features/users-permissions': { Icon: UserCog, color: '#C026D3' },
+  '/features/activity-monitoring': { Icon: Activity, color: '#DC2626' },
+  '/about': { Icon: Building2, color: '#06B6D4' },
+  '/customers': { Icon: Users, color: '#E879F9' },
+  '/pricing': { Icon: CreditCard, color: '#10B981' },
+  '/careers': { Icon: Briefcase, color: '#CA8A04' },
+  '/resources': { Icon: BookOpen, color: '#818CF8' },
+  '/resources/faq': { Icon: CircleHelp, color: '#64748B' },
+  '/contact': { Icon: Mail, color: '#FF751F' },
+  '/portals': { Icon: PanelsTopLeft, color: '#A78BFA' },
+  '/features': { Icon: Shapes, color: '#84CC16' },
+  '/solutions': { Icon: Globe, color: '#06B6D4' },
+  '/platform': { Icon: Package, color: '#FF751F' },
 }
 
-export const FEATURE_ICONS: Record<string, NavIconDef> = {
-  operations: { Icon: LayoutDashboard, color: '#FF751F' },
-  shipments: { Icon: Package, color: '#2DD4BF' },
-  quotations: { Icon: MessageSquare, color: '#818CF8' },
-  customers: { Icon: Users, color: '#E879F9' },
-  vendors: { Icon: Truck, color: '#D97706' },
-  documents: { Icon: FileText, color: '#FACC15' },
-  finance: { Icon: Wallet, color: '#059669' },
-  'business-intelligence': { Icon: BarChart3, color: '#DC2626' },
-  'users-permissions': { Icon: UserCog, color: '#C026D3' },
-  'activity-monitoring': { Icon: Activity, color: '#DC2626' },
-}
+/** Icons for the cards on module pages. */
+export const CARD_ICONS = {
+  alert: Bell,
+  approve: BadgeCheck,
+  bill: ReceiptText,
+  box: Boxes,
+  chart: ChartColumn,
+  company: Building2,
+  container: Container,
+  file: FileText,
+  files: Files,
+  form: FilePenLine,
+  layers: Layers,
+  list: ClipboardList,
+  map: MapPin,
+  money: Wallet,
+  people: Users,
+  role: UserCog,
+  scale: Scale,
+  secure: ShieldCheck,
+  stamp: Stamp,
+  store: Warehouse,
+  truck: Truck,
+  vendor: Handshake,
+} satisfies Record<string, LucideIcon>
 
-export const COMPANY_ICONS: Record<string, NavIconDef> = {
-  about: { Icon: Building2, color: '#06B6D4' },
-  customers: { Icon: Users, color: '#E879F9' },
-  pricing: { Icon: CreditCard, color: '#10B981' },
-  careers: { Icon: Briefcase, color: '#CA8A04' },
-  resources: { Icon: BookOpen, color: '#818CF8' },
-  faq: { Icon: CircleHelp, color: '#64748B' },
-  contact: { Icon: Mail, color: '#FF751F' },
-  portals: { Icon: PanelsTopLeft, color: '#A78BFA' },
-  features: { Icon: Shapes, color: '#84CC16' },
-  solutions: { Icon: Globe, color: '#06B6D4' },
-  platform: { Icon: Package, color: '#FF751F' },
-}
-
-function accentTint(color: string, alpha: number): string {
-  const hex = color.replace('#', '')
-  if (hex.length !== 6) return color
-  const r = Number.parseInt(hex.slice(0, 2), 16)
-  const g = Number.parseInt(hex.slice(2, 4), 16)
-  const b = Number.parseInt(hex.slice(4, 6), 16)
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`
-}
-
-export function NavMenuIcon({
-  Icon,
-  color,
-  size = 14,
-  className = 'lf-mega-icon',
-}: {
-  Icon: LucideIcon
-  color: string
-  size?: number
-  className?: string
-}) {
-  const style = {
-    color,
-    background: accentTint(color, 0.18),
-    borderColor: accentTint(color, 0.35),
-  } as CSSProperties
-
-  return (
-    <span className={className} style={style} aria-hidden="true">
-      <Icon size={size} strokeWidth={2.1} />
-    </span>
-  )
-}
-
-export function lookupNavIcon(
-  map: Record<string, NavIconDef>,
-  key: string,
-): NavIconDef | undefined {
-  return map[key] ?? PLATFORM_MODULE_ICONS[key]
-}
+export type CardIcon = keyof typeof CARD_ICONS

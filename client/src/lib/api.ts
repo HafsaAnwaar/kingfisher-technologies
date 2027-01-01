@@ -23,14 +23,11 @@ export async function submitDemoRequest(body: DemoRequest): Promise<DemoResponse
     body: JSON.stringify(body),
   })
   if (!response.ok) {
-    throw new Error('Demo request failed')
+    throw new Error('Your request was not sent. Please try again.')
   }
   const data = (await response.json()) as DemoResponse
   if (data.mailed === false) {
-    throw new Error(
-      data.warning ||
-        'Your request was saved, but email delivery is not active yet. Check the test inbox for an activation email.',
-    )
+    throw new Error('We saved your request, but could not email our team. Please also write to inquiry@kingfishertec.com.')
   }
   return data
 }

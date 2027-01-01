@@ -1,32 +1,50 @@
-import { ContactDemo } from '../components/contact/ContactDemo'
-import { CustomerVoices } from '../components/customer-voices/CustomerVoices'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { usePageMeta } from '../app/usePageMeta'
 import { Footer } from '../components/footer/Footer'
-import { Hero } from '../components/hero/Hero'
-import { HowItWorks } from '../components/how-it-works/HowItWorks'
-import { Implementation } from '../components/implementation/Implementation'
-import { MetricsStrip } from '../components/metrics/MetricsStrip'
+import { Access } from '../components/home/Access'
+import { CustomerVoices } from '../components/customer-voices/CustomerVoices'
+import { Clips } from '../components/home/Clips'
+import { DemoPlan } from '../components/home/DemoPlan'
+import { DemoRequest } from '../components/home/DemoRequest'
+import { Faq } from '../components/home/Faq'
+import { HomeHero } from '../components/home/HomeHero'
+import { Showcase } from '../components/home/Showcase'
+import { SystemTabs } from '../components/home/SystemTabs'
 import { ModuleStack } from '../components/modules/ModuleStack'
 import { Navbar } from '../components/navbar/Navbar'
-import { Platform } from '../components/platform/Platform'
-import { ProductDemo } from '../components/product-demo/ProductDemo'
-// import { LogoMarquee } from '../components/trust/LogoMarquee'
-import { WhyKingfisher } from '../components/why-kingfisher/WhyKingfisher'
+import { HOME_META } from '../content/seo'
+import '../components/home/home.css'
 
 export function HomePage() {
+  const { hash, key } = useLocation()
+  usePageMeta(HOME_META)
+
+  // Supports links such as /#how-it-works and the logo link /#top.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else if (key !== 'default') window.scrollTo(0, 0)
+  }, [hash, key])
+
   return (
     <>
+      <a className="kf-skip" href="#content">
+        Skip to content
+      </a>
+      <span id="top" />
       <Navbar />
-      <Hero />
-      {/* <LogoMarquee /> */}
-      <HowItWorks />
-      <ProductDemo />
-      <Platform />
-      <ModuleStack />
-      <CustomerVoices />
-      <WhyKingfisher />
-      <Implementation />
-       <MetricsStrip />
-      <ContactDemo />
+      <main className="kf-home" id="content" tabIndex={-1}>
+        <HomeHero />
+        <SystemTabs />
+        <Clips />
+        <ModuleStack />
+        <Showcase />
+        <CustomerVoices />
+        <Access />
+        <DemoPlan />
+        <Faq />
+        <DemoRequest />
+      </main>
       <Footer />
     </>
   )

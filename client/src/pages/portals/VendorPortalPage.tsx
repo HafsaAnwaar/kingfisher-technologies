@@ -1,126 +1,64 @@
-import {
-  BeforeAfter,
-  DemoCtaBand,
-  PageHero,
-} from '../../components/marketing/Marketing'
-import { FeatureSplit, VendorDeskHud } from '../../components/marketing/LiveHud'
-import { IconCardGrid, Icons } from '../../components/marketing/VisualKit'
-import { VENDOR_PORTAL } from '../../content/portals'
-import '../../components/marketing/marketing.css'
-import '../../components/marketing/visual-kit.css'
-import '../../components/marketing/live-hud.css'
-import { PortalArt } from '../../components/marketing/inner/HeroArt'
-import { ProductShowcase } from '../../components/marketing/inner/ProductShowcase'
+import { Hero } from '../../components/page/Hero'
+import { PageShell } from '../../components/page/PageShell'
+import { Compare, Questions, Related, ScreenPoints, Steps } from '../../components/page/Sections'
 
 export function VendorPortalPage() {
-  const p = VENDOR_PORTAL
   return (
-    <>
-      <PageHero
-        variant="split" flip fleet="sea" art={<PortalArt kind="vendor" rows={p.capabilities.map((c) => c[0])} locked="Your general ledger" />}
-        eyebrow={p.eyebrow}
-        title={
-          <>
-            Vendor collaboration that stays <em>permissioned.</em>
-          </>
-        }
-        lede={p.lede}
-        secondaryTo="/portals"
-        secondaryLabel="All portals"
-        primaryLabel="Request a demonstration"
+    <PageShell
+      meta={{
+        title: 'Freight Vendor Portal',
+        description:
+          'A portal for carriers, agents and transporters to see assigned jobs, share documents, send purchase invoices and check due dates.',
+      }}
+    >
+      <Hero
+        parent={{ to: '/portals', label: 'Portals' }}
+        title="Give vendors their jobs, not your books"
+        text="Carriers, agents and transporters see the work you assign, share documents and send invoices for your team to review."
+        screen="film-vendor-jobs"
       />
-
-      <ProductShowcase
-        tone="vendor"
-        eyebrow="Inside the product"
-        title={
-          <>
-            Klaus&apos;s payables desk, <em>permissioned.</em>
-          </>
-        }
-        caption="The vendor portal welcomes Klaus into an accounts payable overview for Euro Logistics Partners GmbH, invoices, aging and upcoming dues, without opening your general ledger."
-        imageSrc="/media/showcase/vendor-portal.jpg"
-        imageAlt="Vendor portal for Euro Logistics Partners GmbH, welcoming Klaus with invoice KPIs, an upcoming due list and an open invoice card."
-        imageWidth={1024}
-        imageHeight={474}
-        windowTitle="Euro Logistics Partners GmbH · Vendor portal"
-        callouts={[
-          {
-            label: 'Welcome, Klaus',
-            body: 'A named home screen for Euro Logistics Partners GmbH, with Refresh and Submit invoice always at hand.',
-          },
-          {
-            label: 'Payables at a glance',
-            body: 'KPI cards track Invoices, Due/Open (9), Aging outstanding and Paid so vendors see their own AP position.',
-          },
-          {
-            label: 'Upcoming due and open invoices',
-            body: 'A due list of purchase invoices sits beside an Open invoice card with a clear path to View Invoices.',
-          },
-          {
-            label: 'A vendor-safe menu',
-            body: 'Home, Invoices, Payments, Advances, Credit notes, Schedule, Statement and TDS, assigned work, not your books.',
-          },
+      <Steps
+        title="How work goes back and forth"
+        steps={[
+          ['You assign a job', 'The vendor sees it in their list, with the documents they need.'],
+          ['They do the work', 'Delivery papers are added to the same job.'],
+          ['They send an invoice', 'It arrives against the job number.'],
+          ['You review it', 'Approve and post it, or return it with a question.'],
         ]}
       />
-
-
-      <FeatureSplit
-        eyebrow="Vendor portal"
-        title={
-          <>
-            Collaboration that stays <em>permissioned</em>
-          </>
-        }
-        body={
-          <>
-            <p>{p.lede}</p>
-          </>
-        }
-        secondaryTo="/security"
-        secondaryLabel="Review security"
-        metrics="• Assigned work · PI submit · Staff posts ledger"
-        panel={<VendorDeskHud />}
+      <ScreenPoints
+        title="Purchase invoices without the email chase"
+        text="Vendors enter the invoice against the job, so your team knows what it is for."
+        screen="film-vendor-invoice"
+        points={[
+          ['Job number', 'Every invoice belongs to a job.'],
+          ['Attached files', 'Vendors can add their own invoice copy.'],
+          ['Your approval', 'Nothing is posted until your staff accept it.'],
+          ['Due dates', 'Vendors can see what is open and when it is due.'],
+        ]}
       />
-
-      <IconCardGrid
-        eyebrow="Capabilities"
-        title={
-          <>
-            What vendors <em>can</em> do
-          </>
-        }
-        items={p.capabilities.map(([title, body], i) => ({
-          icon: [Icons.truck, Icons.doc, Icons.ledger, Icons.chart, Icons.users, Icons.lock][i % 6],
-          title,
-          body,
-        }))}
-      />
-
-      <BeforeAfter
-        eyebrow="Boundaries"
-        title={
-          <>
-            Your books stay <em>yours</em>
-          </>
-        }
+      <Compare
+        title="Clear limits on access"
         beforeTitle="Vendors cannot"
-        afterTitle="Your team retains"
-        before={p.boundaries}
-        after={[
-          'Posting and financial approval',
-          'Cross-vendor and full-ledger visibility',
-          'Staff ERP as the system of record',
+        afterTitle="Vendors can"
+        before={['Approve or post an invoice', 'See jobs given to other vendors', 'See your customer prices or profit']}
+        after={['Open the jobs assigned to them', 'Share documents and send invoices', 'Check their own balances and due dates']}
+      />
+      <Related
+        title="Related pages"
+        links={[
+          { to: '/portals/customer', label: 'Customer portal', note: 'For the companies whose cargo you move.' },
+          { to: '/features/vendors', label: 'Vendor Management', note: 'Manage vendor records, jobs and costs.' },
         ]}
       />
-
-      <DemoCtaBand
-        title={
-          <>
-            Walk the vendor <em>portal.</em>
-          </>
-        }
+      <Questions
+        title="Questions about the vendor portal"
+        items={[
+          ['Do vendors need their own KingFisher account?', 'No. You invite them to your portal, and they use a separate vendor sign-in.'],
+          ['Can vendors raise a dispute?', 'Yes, where you have turned this on.'],
+          ['Can we decide what each vendor sees?', 'Yes. Vendors see only assigned jobs, along with the documents and cost information you share.'],
+        ]}
       />
-    </>
+    </PageShell>
   )
 }

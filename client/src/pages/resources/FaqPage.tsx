@@ -1,40 +1,30 @@
-import { DemoCtaBand, FaqList, PageHero } from '../../components/marketing/Marketing'
-import { SITE_FAQS } from '../../content/resources'
-import '../../components/marketing/marketing.css'
-import { QuestionsArt } from '../../components/marketing/inner/HeroArt'
+import { Hero } from '../../components/page/Hero'
+import { PageShell } from '../../components/page/PageShell'
+import { Questions } from '../../components/page/Sections'
+import { FAQ_GROUPS } from '../../content/resources'
 
 export function FaqPage() {
   return (
-    <>
-      <PageHero
-        variant="split" compact fleet="air" art={<QuestionsArt questions={SITE_FAQS.map((f) => f[0])} />}
-        eyebrow="FAQ"
-        title={
-          <>
-            Straight answers about <em>Kingfisher.</em>
-          </>
-        }
-        lede="Scope, portals, payments, tracking, and what we do not overclaim, drawn from the product investigation."
-        secondaryTo="/resources"
-        secondaryLabel="All resources"
+    <PageShell
+      meta={{
+        title: 'Freight Software Questions and Answers',
+        description:
+          'Answers about KingFisher freight software: freight modes, portals, tracking, accounting, online payments, user access and getting started.',
+      }}
+      end={{ title: 'Still have a question?', text: 'Ask it here. We will answer by email, or show you in a demo.' }}
+    >
+      <Hero
+        layout="center"
+        plain
+        parent={{ to: '/resources', label: 'Resources' }}
+        title="Frequently asked questions"
+        text="Short answers about KingFisher, its portals, accounts and access."
       />
-      <FaqList
-        eyebrow="Answers"
-        title={
-          <>
-            Frequently <em>asked</em>
-          </>
-        }
-        faqs={SITE_FAQS}
-      />
-      <DemoCtaBand
-        title={
-          <>
-            Still have a <em>question?</em>
-          </>
-        }
-        sub="Request a demonstration or contact sales with your modes and current tools."
-      />
-    </>
+      <div className="kp-faqs">
+        {FAQ_GROUPS.map((group) => (
+          <Questions key={group.title} title={group.title} items={group.items} all />
+        ))}
+      </div>
+    </PageShell>
   )
 }

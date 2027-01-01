@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf8"><style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../client/public/fonts/inter-latin.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1280px;height:800px;overflow:hidden;background:#071E31;font-family:Inter}
+#bar{position:absolute;inset:0 0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:0 24px;color:#fff;font:600 20px Inter;letter-spacing:-.02em}
+#bar img{height:34px}#bar span{margin-left:auto;font:500 16px Inter;letter-spacing:0;color:#A9C0D2}
+#view{position:absolute;inset:56px 0 0;overflow:hidden;background:#F3F7FA}
+.shot{position:absolute;inset:0;overflow:hidden}.shot img{position:absolute;transform-origin:0 0;width:940px}
+.hl{position:absolute;border:4px solid #FF751F;border-radius:12px;box-shadow:0 0 0 6px rgba(255,117,31,.2)}
+#cur{position:absolute;width:40px;height:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#ring{position:absolute;width:80px;height:80px;margin:-40px;border-radius:50%;border:5px solid #FF751F}
+#cap{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center}
+#cap b{padding:15px 28px;border-radius:14px;background:#0A2942;color:#fff;font:600 28px Inter;letter-spacing:-.025em;box-shadow:0 14px 34px -10px rgba(4,21,35,.7)}
+#osm{position:absolute;right:0;top:56px;padding:4px 10px;background:rgba(255,255,255,.85);color:#33495C;font:400 14px Inter}
+</style><div id="bar"><img src="../../client/src/assets/kingfisher-bird.webp">KingFisher<span id="place"></span></div>
+<div id="view"></div><div id="osm">© OpenStreetMap contributors</div>
+<div id="ring"></div><svg id="cur" viewBox="0 0 24 24"><path d="M5 2l14 11-6.2.8 3.6 6.8-3 1.5-3.5-6.9L5 19.5z" fill="#0A2942" stroke="#fff" stroke-width="1.6"/></svg><div id="cap"><b></b></div>
+<script>
+// Camera: [centre x, centre y, width], in units of a picture 940 wide.
+const F={
+quote:[
+ {i:'app-quotation',p:'Sales',d:3.2,a:[366,214,732],b:[320,190,640],c:'Build the quotation from your charges'},
+ {i:'app-quotation',p:'Sales',d:3.1,a:[600,190,640],b:[666,166,548],c:'See the gross profit before you send it',h:[648,146,286,46]},
+ {i:'film-quote',p:'Customer portal',d:3.7,a:[470,303,940],b:[500,420,860],c:'Your customer approves it online',k:[[600,330],[722,486]]},
+ {i:'film-stages',p:'Operations',d:3.2,a:[470,303,940],b:[425,250,850],c:'The job opens with the same details',h:[6,205,728,50]}],
+track:[
+ {i:'app-tracking',p:'Track and trace',m:1,d:3.6,a:[560,214,732],b:[610,205,620],c:'See where the shipment is'},
+ {i:'app-tracking',p:'Track and trace',m:1,d:3.5,a:[320,200,600],b:[262,172,500],c:'Vessel, dates and progress together',h:[20,210,372,54]},
+ {i:'film-shipment',p:'Customer portal',d:3.8,a:[470,303,940],b:[470,200,896],c:'Customers follow the same milestones',h:[46,92,830,106]}],
+documents:[
+ {i:'app-documents',p:'Documentation',d:3.2,a:[452,214,730],b:[418,200,660],c:'Keep every file on the job'},
+ {i:'app-documents',p:'Documentation',d:3.7,a:[388,190,600],b:[368,190,560],c:'Choose what customers and vendors see',k:[[430,300],[380,204]],h:[117,184,444,32]},
+ {i:'film-shipment',p:'Customer portal',d:3.7,a:[470,303,940],b:[496,390,872],c:'They download what you share',k:[[600,300],[806,362]]}],
+profit:[
+ {i:'app-costing',p:'Job costing',d:3.8,a:[366,214,732],b:[574,214,732],c:'Sale and cost sit side by side'},
+ {i:'film-profit',p:'Job costing',d:3.5,a:[470,303,940],b:[470,230,936],c:'See the gross profit on the job',h:[618,166,124,52]},
+ {i:'film-pay',p:'Customer portal',d:3.7,a:[470,303,940],b:[452,235,868],c:'Send the invoice and offer online payment',k:[[560,300],[402,136]]}]};
+const X=.45,E=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,C=t=>Math.max(0,Math.min(1,t)),$=s=>document.querySelector(s)
+let S,H=744
+window.load=async n=>{S=F[n];$('#view').innerHTML=S.map(s=>`<div class=shot><img src="../../design-assets/screens/${s.i}.png"><div class=hl></div></div>`).join('');await document.fonts.load('600 20px Inter');await Promise.all([...document.images].map(i=>i.decode()));return S.reduce((a,s)=>a+s.d,0)}
+window.draw=t=>{let st=0,now=0;S.forEach((s,n)=>{s.t=t-st;if(t>=st)now=n;st+=s.d})
+ S.forEach((s,n)=>{const e=document.querySelectorAll('.shot')[n],u=s.t
+  e.style.opacity=n?C(u/X):1;e.style.visibility=(u<0||n<now-1||(n==now-1&&S[now].t>X))?'hidden':'visible'
+  const q=E(C((u-.5)/(s.d-1.4))),[x,y,w]=s.a.map((v,j)=>v+(s.b[j]-v)*q),im=e.firstChild,z=1280/w,ih=940*im.naturalHeight/im.naturalWidth
+  const l=Math.max(0,Math.min(940-w,x-w/2)),tp=Math.max(0,Math.min(ih-H/z,y-H/z/2))
+  im.style.transform=`scale(${z}) translate(${-l}px,${-tp}px)`;s.v=[l,tp,z]
+  const h=e.lastChild;if(s.h){const g=C((u-1.5)/.35);h.style.opacity=g;Object.assign(h.style,{left:(s.h[0]-l)*z+'px',top:(s.h[1]-tp)*z+'px',width:s.h[2]*z+'px',height:s.h[3]*z+'px'})}else h.style.display='none'})
+ const s=S[now],u=s.t,[l,tp,z]=s.v;$('#place').textContent=s.p;$('#osm').style.display=s.m?'':'none'
+ const b=$('#cap b');b.textContent=s.c;b.style.opacity=C((u-.15)/.3)*C((s.d-u)/.2);b.style.transform=`translateY(${(1-E(C((u-.15)/.4)))*14}px)`
+ const k=$('#cur'),r=$('#ring');if(s.k){const g=E(C((u-.7)/1.5)),x=(s.k[0][0]+(s.k[1][0]-s.k[0][0])*g-l)*z,y=(s.k[0][1]+(s.k[1][1]-s.k[0][1])*g-tp)*z+56,o=C((u-2.3)/.5)
+  k.style.cssText=`left:${x}px;top:${y}px;opacity:${C((u-.5)/.25)};transform:scale(${1-.16*Math.sin(Math.PI*C((u-2.15)/.3))});transform-origin:0 0`;r.style.cssText=`left:${x}px;top:${y}px;opacity:${o>0?1-o:0};transform:scale(${.3+o})`}else{k.style.opacity=0;r.style.opacity=0}}
+</script>
