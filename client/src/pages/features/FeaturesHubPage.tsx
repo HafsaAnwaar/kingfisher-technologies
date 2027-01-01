@@ -1,149 +1,87 @@
-import { Link } from 'react-router-dom'
-import { Arrow, DemoCtaBand, MkWrap, PageHero } from '../../components/marketing/Marketing'
-import { FeatureSplit, JobDeskHud, QuoteBoardHud } from '../../components/marketing/LiveHud'
 import {
-  BarChartCard,
-  DataTable,
-  IconBadge,
-  Icons,
-} from '../../components/marketing/VisualKit'
-import { FEATURES, featurePath } from '../../content/features'
-import '../../components/marketing/marketing.css'
-import '../../components/marketing/visual-kit.css'
-import '../../components/marketing/live-hud.css'
-import { FeaturesHubArt } from '../../components/marketing/inner/HeroArt'
+  BarChart3,
+  Bell,
+  Boxes,
+  Building2,
+  FileText,
+  Handshake,
+  Receipt,
+  Ship,
+  UserCog,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react'
+import { Hero } from '../../components/page/Hero'
+import { PageShell } from '../../components/page/PageShell'
+import { Cards, Pictures } from '../../components/page/Sections'
+import { FEATURE_BY_SLUG, featurePath } from '../../content/features'
 
-const FEATURE_ICONS = [
-  Icons.truck,
-  Icons.portal,
-  Icons.doc,
-  Icons.users,
-  Icons.users,
-  Icons.doc,
-  Icons.ledger,
-  Icons.chart,
-  Icons.lock,
-  Icons.shield,
+const GROUPS: { title: string; text: string; items: [slug: string, Icon: LucideIcon][] }[] = [
+  {
+    title: 'Sell and move freight',
+    text: 'For sales, operations and customer service.',
+    items: [
+      ['quotations', Receipt],
+      ['shipments', Boxes],
+      ['operations', Ship],
+      ['documents', FileText],
+    ],
+  },
+  {
+    title: 'Work with other companies',
+    text: 'For the people who deal with customers and suppliers.',
+    items: [
+      ['customers', Building2],
+      ['vendors', Handshake],
+    ],
+  },
+  {
+    title: 'Run the business',
+    text: 'For finance, management and administrators.',
+    items: [
+      ['finance', Wallet],
+      ['business-intelligence', BarChart3],
+      ['users-permissions', UserCog],
+      ['activity-monitoring', Bell],
+    ],
+  },
 ]
 
 export function FeaturesHubPage() {
   return (
-    <>
-      <PageHero
-        variant="center" fleet="air" art={<FeaturesHubArt names={FEATURES.map((f) => f.name)} />}
-        eyebrow="Features"
-        title={
-          <>
-            Capabilities across the <em>operating continuum.</em>
-          </>
-        }
-        lede="Operations, shipments, quotations, parties, documents, finance, intelligence, permissions, and activity, mapped to how freight desks actually work."
-        secondaryTo="/platform"
-        secondaryLabel="Explore platform modules"
-        caps={['Operate', 'Quote', 'Document', 'Invoice', 'Report']}
+    <PageShell
+      meta={{
+        title: 'Freight Software Features',
+        description:
+          'Explore KingFisher features for quotations, shipments, operations, documents, customers, vendors, finance, reports, permissions and activity history.',
+      }}
+    >
+      <Hero
+        title="Features for the work freight teams do every day"
+        text="Find the task you want to improve, and see how KingFisher handles it."
+        more={{ to: '/platform', label: 'See the platform' }}
+        screen="film-stages"
       />
-
-      <FeatureSplit
-        eyebrow="Operate & document"
-        title={
-          <>
-            Job file <em>milestones</em>
-          </>
-        }
-        body={
-          <>
-            <p>
-              Capabilities show up as live desks, not abstract feature lists. Sales, Ops, Docs, and
-              Finance advance the same file with ranked status the whole company can trust.
-            </p>
-            <p>Browse each capability below, then open the related platform modules for mode depth.</p>
-          </>
-        }
-        secondaryTo="/platform"
-        secondaryLabel="Explore modules"
-        metrics="• Multi-mode jobs · Shared costing · Continuum handoffs"
-        panel={<JobDeskHud />}
-      />
-
-      <section className="lf-mk-section lf-mk-flush">
-        <MkWrap>
-          <div className="lf-mk-cards" style={{ marginTop: 0 }}>
-            {FEATURES.map((f, i) => (
-              <Link className="lf-mk-card" to={featurePath(f.slug)} key={f.slug}>
-                <IconBadge label={f.name}>{FEATURE_ICONS[i % FEATURE_ICONS.length]}</IconBadge>
-                <span className="cat">Capability</span>
-                <h3>{f.name}</h3>
-                <p>{f.tagline}</p>
-                <span className="lf-x-cardgo" aria-hidden="true">
-                  <Arrow size={16} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </MkWrap>
-      </section>
-
-      <DataTable
-        eyebrow="At a glance"
-        title={
-          <>
-            Feature map for <em>buyers</em>
-          </>
-        }
-        columns={['Feature', 'Primary users', 'Related modules']}
-        rows={FEATURES.map((f) => [
-          f.name,
-          f.who.slice(0, 2).join(', '),
-          String(f.relatedModules.length),
-        ])}
-      />
-
-      <BarChartCard
-        eyebrow="Continuum weight"
-        title={
-          <>
-            Where desks spend their <em>day</em>
-          </>
-        }
-        sub="Illustrative emphasis across a typical forwarder desk, not a performance KPI."
-        bars={[
-          { label: 'Operations', value: 94, tone: 'accent' },
-          { label: 'Quotations', value: 78, tone: 'cyan' },
-          { label: 'Documents', value: 86, tone: 'mint' },
-          { label: 'Finance', value: 72, tone: 'accent' },
-          { label: 'Portals', value: 68, tone: 'cyan' },
+      {GROUPS.map((group) => (
+        <Cards
+          key={group.title}
+          title={group.title}
+          text={group.text}
+          columns={group.items.length === 2 ? 2 : 4}
+          items={group.items.flatMap(([slug, Icon]) => {
+            const f = FEATURE_BY_SLUG[slug]
+            return f ? [{ title: f.name, text: f.tagline, Icon, to: featurePath(slug) }] : []
+          })}
+        />
+      ))}
+      <Pictures
+        title="Included for your customers and vendors"
+        text="Each group has its own sign-in and sees only its own records."
+        items={[
+          { screen: 'film-shipment', title: 'Customer portal', text: 'Quotations, shipments, documents and invoices.', to: '/portals/customer' },
+          { screen: 'film-vendor-jobs', title: 'Vendor portal', text: 'Assigned jobs, documents and purchase invoices.', to: '/portals/vendor' },
         ]}
       />
-
-      <FeatureSplit
-        eyebrow="Sell & convert"
-        title={
-          <>
-            Quotation <em>boards</em>
-          </>
-        }
-        body={
-          <>
-            <p>
-              Rank offers, send quotes, and let customers accept, reject, or negotiate in the portal -
-              then convert into bookings and jobs without losing commercial context.
-            </p>
-          </>
-        }
-        secondaryTo="/features/quotations"
-        secondaryLabel="Quotation management"
-        metrics="• Verify · Send · Portal decision · Convert"
-        panel={<QuoteBoardHud />}
-        reverse
-      />
-
-      <DemoCtaBand
-        title={
-          <>
-            See features on your <em>jobs.</em>
-          </>
-        }
-      />
-    </>
+    </PageShell>
   )
 }

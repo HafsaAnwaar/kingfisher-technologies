@@ -1,0 +1,98 @@
+/* What happens in a demo: four steps that play one after another, each with its own small scene. */
+.kf-plan{background:var(--kf-tint)}
+.kf-home .kf-plan ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px;margin:clamp(32px,4vw,52px) 0 0;padding:0;list-style:none}
+.kf-plan ol h3{font-size:1.625rem}
+.kf-plan ol button{position:relative;display:block;width:100%;padding:60px 20px 0 0;border:0;background:none;color:var(--kf-text-2);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:color .2s}
+.kf-plan ol :is(button:hover,.is-now button){color:var(--kf-text)}
+.kf-plan-dot{position:absolute;left:0;top:0;display:grid;place-items:center;width:42px;height:42px;box-sizing:border-box;border:2px solid var(--kf-line-strong);border-radius:50%;background:var(--kf-bg);font-size:var(--kf-t6);font-weight:600;letter-spacing:0;transition:background-color .3s,border-color .3s,color .3s}
+.is-done .kf-plan-dot{border-color:var(--kf-text);background:var(--kf-text);color:var(--kf-tint)}
+.is-now .kf-plan-dot{border-color:var(--kf-orange);background:var(--kf-orange);color:#1C0C02}
+.kf-plan-line{position:absolute;left:50px;right:-14px;top:19px;height:4px;border-radius:4px;background:var(--kf-line);overflow:hidden}
+.kf-plan ol li:last-child .kf-plan-line{right:0}
+.kf-plan-line i{display:block;height:100%;border-radius:4px;background:var(--kf-orange);transform:scaleX(0);transform-origin:left}
+.is-done .kf-plan-line i{background:var(--kf-text);transform:none}
+.is-moving .is-now .kf-plan-line i{animation:dm-fill 5.2s linear both}
+@keyframes dm-fill{to{transform:none}}
+.kf-home .kf-plan ol p{margin-top:8px;padding-right:28px;color:var(--kf-text-2)}
+
+/* The panel under the steps */
+.kf-plan h3+p{margin-top:8px;color:var(--kf-text-2)}
+.kf-plan-bring{margin-top:clamp(40px,5vw,64px);padding:clamp(22px,3.4vw,44px);border-radius:20px;background:var(--kf-bg)}
+.kf-plan-bring h3{font-size:2rem}
+.kf-plan-bring .kf-btn{margin-top:26px}
+.kf-plan-bring ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.kf-plan-bring :is(strong,span){display:block}
+.kf-plan-bring strong{font-weight:600}
+.kf-plan-bring li span{margin-top:4px;font-size:var(--kf-t7);line-height:1.5;color:var(--kf-text-2)}
+
+/* Scenes: a small card inside each step */
+.kf-plan ol li{display:flex;flex-direction:column}
+.kf-home .kf-plan ol p{flex:1}
+.dm-card{height:216px;box-sizing:border-box;margin:20px 0 0;padding:16px;border:1px solid var(--kf-line);border-radius:14px;background:var(--kf-bg);font-size:.875rem;line-height:1.4;cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .3s}
+.is-now .dm-card{border-color:var(--kf-orange);box-shadow:0 22px 40px -24px rgba(7,30,49,.6);transform:translateY(-4px)}
+.dm-card small{color:var(--kf-text-2);font-size:.75rem}
+.dm-card b{font-weight:600}
+.dm-tick{display:inline-grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;background:#15803D;color:#FFF}
+
+.dm-field{margin-bottom:10px}
+.dm-field small{display:block;margin-bottom:3px}
+.dm-field span{display:block;padding:7px 10px;border:1px solid var(--kf-line-strong);border-radius:6px;white-space:nowrap;overflow:hidden}
+.dm-field em{display:block;font-style:normal}
+.dm-send{display:flex;align-items:center;gap:14px;margin-top:14px}
+.dm-press{padding:8px 18px;border-radius:6px;background:var(--kf-orange);color:#1C0C02;font-weight:600}
+.dm-send .dm-in,.dm-note{display:flex;align-items:center;gap:8px;font-weight:600}
+
+.dm-mail{width:fit-content;max-width:92%;box-sizing:border-box;padding:8px 12px;border-radius:12px 12px 12px 3px;background:var(--kf-tint)}
+.dm-mail.is-reply{margin:8px 0 0 auto;border-radius:12px 12px 3px 12px;background:#FFE8D8;color:#1C0C02}
+.dm-days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 12px}
+.dm-days div{padding:7px 0;border:1px solid var(--kf-line);border-radius:7px;color:var(--kf-text-2);font-size:.75rem;text-align:center}
+.dm-days .is-set{border-color:var(--kf-orange);background:var(--kf-orange);color:#1C0C02}
+
+.dm-route{position:relative;height:3px;margin:14px 0 18px;border-radius:3px;background:var(--kf-line)}
+.dm-route::before{content:'';position:absolute;inset:0;border-radius:3px;background:var(--kf-orange);transform-origin:left}
+.dm-route i{position:absolute;inset:-13px 0 auto}
+.dm-route svg{position:absolute;right:0;top:0;box-sizing:border-box;width:29px;height:29px;padding:6px;border-radius:50%;background:var(--kf-text);color:var(--kf-bg)}
+.dm-stages li{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--kf-line)}
+.kf-plan .dm-stages li{flex-direction:row}
+.dm-stages span{margin-left:auto;color:var(--kf-text-2)}
+.kf-plan .dm-plan li{flex-direction:row;gap:10px;padding:11px 0}
+.dm-plan li+li{border-top:1px solid var(--kf-line)}
+.dm-plan .dm-tick{margin-top:1px}
+.dm-plan :is(small,b){display:block}
+
+/* Motion: each part moves towards the finished picture above. --d is when it starts. */
+.is-moving .is-now .dm-in{animation:dm-rise .45s var(--d) ease-out both}
+.is-moving .is-now .dm-field em{animation:dm-type .9s var(--d) steps(20) both}
+.is-moving .is-now .dm-press{animation:dm-press .35s var(--d) both}
+.is-moving .is-now .dm-days .is-set{animation:dm-set .5s var(--d) both}
+.is-moving .is-now .dm-route::before{animation:dm-grow 3.6s .3s linear both}
+.is-moving .is-now .dm-route i{animation:dm-sail 3.6s .3s linear both}
+.is-moving .is-now .dm-stages li>*{animation:dm-light .4s var(--d) both}
+.is-moving .is-now .dm-stages .dm-tick{animation:dm-pop .4s var(--d) both}
+@keyframes dm-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes dm-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes dm-press{50%{transform:scale(.92)}}
+@keyframes dm-set{from{border-color:var(--kf-line);background:transparent;color:var(--kf-text-2)}50%{transform:scale(1.12)}}
+@keyframes dm-grow{from{transform:scaleX(0)}}
+@keyframes dm-sail{from{transform:translateX(calc(-100% + 29px))}}
+@keyframes dm-light{from{opacity:.32}}
+@keyframes dm-pop{from{background:var(--kf-line-strong);transform:scale(.7)}60%{transform:scale(1.2)}}
+
+@media (max-width:1100px){
+.kf-home .kf-plan ol{column-gap:0}
+/* Four steps in a row, with the text and scene of the current one underneath. */
+.kf-home .kf-plan ol>li{display:contents}
+.kf-plan ol h3{font-size:1.0625rem;line-height:1.15;letter-spacing:0}
+.kf-plan ol button{display:flex;align-items:flex-start;min-height:88px;padding:50px 8px 0 0}
+.kf-plan-dot{width:38px;height:38px}
+.kf-plan-line{left:43px;right:5px;top:17px}
+.kf-home .kf-plan ol :is(p,.dm-card){display:none;order:1;grid-column:1/-1}
+.kf-home .kf-plan ol p{min-height:3.2em;margin-top:14px;padding:0}
+.kf-home .kf-plan ol .is-now :is(p,.dm-card){display:block}
+.dm-card,.is-now .dm-card{margin:12px 0 0;transform:none}
+}
+@media (max-width:760px){
+.kf-plan-bring ul{grid-template-columns:minmax(0,1fr);gap:18px}
+.kf-plan-bring .kf-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.kf-plan-dot,.kf-plan ol button,.dm-card{transition:none}}

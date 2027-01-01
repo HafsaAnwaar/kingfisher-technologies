@@ -1,748 +1,942 @@
-export type Faq = [string, string]
-export type Step = [string, string]
-export type Feature = [string, string]
+import type { CardIcon } from './nav-menu-icons'
+import type { ScreenId } from './pages/screens'
 
-export type StageKind =
-  | 'routeMap'
-  | 'voyageHud'
-  | 'podRun'
-  | 'clearance'
-  | 'docPack'
-  | 'yardGrid'
-  | 'liveTrack'
-  | 'costLedger'
-  | 'kpiCharts'
+export type Pair = [title: string, text: string]
+export type ScreenRow = { screen: ScreenId; title: string; text: string }
 
 export type PlatformModule = {
   slug: string
   name: string
-  footerLabel?: string
-  /** Shown on hub/module pages when the surface is not a full first-class ERP module. */
-  badge?: string
-  cat: string
+  /** One line used in lists and links. */
   tagline: string
-  outcome: string
-  stageKind: StageKind
-  stageTitle: string
-  stageSub: string
-  stagePills: string[]
-  before: string[]
-  after: string[]
-  steps: Step[]
-  features: Feature[]
-  metric: string
-  metricSub: string
-  quote: string
-  quoteBy: string
+  meta: { title: string; description: string }
+  title: string
+  text: string
+  screen: ScreenId
+  /** The order and kind of sections, so that the pages do not all look the same. */
+  layout: 'panel' | 'rows' | 'cards'
+  facts?: Pair[]
+  problem?: { title: string; before: string[]; after: string[] }
+  steps: { title: string; items: Pair[] }
+  panel?: { title: string; text: string; screen: ScreenId; points: Pair[] }
+  rows?: { title: string; items: ScreenRow[] }
+  cards?: { title: string; items: Pair[] }
+  /** What the module is, in one paragraph. */
+  intro: { title: string; text: string }
+  /** Topics that each open a different screen. */
+  explorer: { title: string; text: string; items: ScreenRow[] }
+  gallery: { title: string; text?: string; items: ScreenRow[] }
+  tools: { title: string; text: string; items: [icon: CardIcon, title: string, text: string][] }
   related: string[]
-  faqs: Faq[]
+  faqs: Pair[]
 }
 
 export const PLATFORM_MODULES: PlatformModule[] = [
   {
     slug: 'air-freight',
     name: 'Air Freight',
-    cat: 'Operations',
-    tagline:
-      'Import & export air shipments, booking, AWB, flight milestones, and delivery on one job file.',
-    outcome:
-      'House + Master jobs, HAWB / MAWB, flight milestones, pre-alert, Track & Trace, costing and invoice on one continuum.',
-    stageKind: 'routeMap',
-    stageTitle: 'Air job board',
-    stageSub: 'AE-24091 · DXB → LHR · Booking confirmed',
-    stagePills: ['Air Export', 'Air Import', 'HAWB / MAWB', 'Flight milestones', 'Pre-alert', 'POD'],
-    before: [
-      'AWB numbers live in email threads and WhatsApp groups',
-      'Export and import teams keep separate trackers',
-      'Customer asks for status, ops opens three tools to answer',
+    tagline: 'Import and export jobs with airway bills, flight milestones and costs.',
+    meta: {
+      title: 'Air Freight Software for Import and Export',
+      description:
+        'Run air import and export jobs with house and master airway bills, flight milestones, costing and invoicing in one file. See KingFisher air freight software.',
+    },
+    title: 'Air freight software for import and export',
+    text: 'Airway bills, flight details, milestones and charges stay on one job, from the accepted quotation to proof of delivery.',
+    screen: 'film-air',
+    layout: 'panel',
+    facts: [
+      ['Import and export', 'Separate job types, each with its own fields'],
+      ['House and master', 'Both airway bills linked to the same shipment'],
+      ['Quotation to delivery', 'One record for sales, operations and accounts'],
     ],
-    after: [
-      'One air job with milestones, docs and costing attached',
-      'HAWB / MAWB status visible to sales and CS in real time',
-      'Track & Trace plus POD close-out on the same file',
-    ],
-    steps: [
-      [
-        'Quote → book job',
-        'Capture enquiry or convert an approved air quotation into an Air Export or Air Import job with parties, chargeable weight and routing.',
+    problem: {
+      title: 'Answer a status question without opening three tools',
+      before: [
+        'Airway bill numbers are buried in email threads',
+        'Import and export teams keep separate trackers',
+        'Customer service has to ask operations for every update',
       ],
-      [
-        'Confirm flight & space',
-        'Complete airline, flight number, space confirmation and cargo acceptance on the job.',
+      after: [
+        'Airway bill numbers sit on the job, where anyone can find them',
+        'Both teams work in the same job list',
+        'Customer service reads the latest milestone and replies',
       ],
-      [
-        'Issue HAWB / MAWB',
-        'Manage house and master air waybills; generate pre-alert and operational documents from the job.',
+    },
+    panel: {
+      title: 'Cost, bill and check the margin on the same job',
+      text: 'The charges in the quotation carry into the job, so accounts does not type them again.',
+      screen: 'page-air-costing',
+      points: [
+        ['Chargeable weight', 'Recorded on the job and used for the charges.'],
+        ['Sale and cost', 'Side by side for every charge line.'],
+        ['Pre-alerts', 'Sent from the job when the cargo departs.'],
+        ['Invoices', 'Created from the charges already agreed.'],
       ],
-      [
-        'Flight milestones',
-        'Update booked → cargo accepted → departed → in flight → arrived (import: arrival → cleared → out for delivery).',
+    },
+    steps: {
+      title: 'How an air job runs',
+      items: [
+        ['Open the job', 'Convert an approved quotation, or create an import or export job directly.'],
+        ['Confirm the flight', 'Add the airline, flight number and space confirmation.'],
+        ['Issue airway bills', 'Prepare the house and master airway bills from the job details.'],
+        ['Update milestones', 'Move from booked to departed, arrived and delivered.'],
+        ['Invoice and close', 'Bill the charges, attach proof of delivery and close the job.'],
       ],
-      [
-        'Track → invoice & deliver',
-        'Use job Track & Trace, post costs and invoices, confirm POD and close the job.',
+    },
+    intro: { title: 'What does air freight software do?', text: 'It keeps the booking, airway bills, flight details, cargo weights, documents and charges of an air shipment on one job. Sales, operations and accounts open the same record, so a change made by one team is seen by all of them.' },
+    explorer: {
+      title: 'One air job, every detail',
+      text: 'Choose a topic to see it in the system.',
+      items: [
+        { screen: 'page-air-documents', title: 'Airway bills and papers', text: 'House and master airway bills, invoices and packing lists stay on the job. You decide which ones the customer can open.' },
+        { screen: 'film-modes', title: 'Air jobs in the main list', text: 'Import and export jobs appear beside sea and road, so a supervisor can check the whole day in one place.' },
+        { screen: 'page-notifications', title: 'News that needs action', text: 'Approved quotations, new documents and vendor invoices appear as notifications that link to the record.' },
+        { screen: 'page-air-invoice', title: 'Invoices from agreed charges', text: 'Freight, security and pickup charges move from the job to the invoice without being typed again.' },
       ],
-    ],
-    features: [
-      ['Air Export & Import', 'Separate export and import job hubs with mode-specific fields.'],
-      ['House + Master jobs', 'HAWB / MAWB workflows on the same operational file.'],
-      ['Flight milestones', 'Booked through delivered with ownership and Track & Trace.'],
-      ['Pre-alert → costing → invoice', 'Docs, P&L and invoices stay on the air job.'],
-    ],
-    metric: '1 job file',
-    metricSub: 'Warehouse → origin airport → airline → destination → consignee (POD)',
-    quote: 'Our air desk stopped chasing AWB updates in chat. Everything sits on the job.',
-    quoteBy: 'Operations Lead · Multi-modal forwarder',
+    },
+    gallery: {
+      title: 'Keep the customer and the margin in view',
+      items: [
+        { screen: 'page-air-portal', title: 'Progress the customer can check', text: 'Customers see completed milestones and download the documents you allow.' },
+        { screen: 'page-air-profit', title: 'Profit on every charge', text: 'Compare sale and cost line by line before you send the invoice.' },
+      ],
+    },
+    tools: {
+      title: 'Small tools for the air desk',
+      text: 'They remove the repeated work around each shipment.',
+      items: [
+        ['layers', 'Airway bill stock', 'Allocate airway bill numbers from your stock and void the ones you cannot use.'],
+        ['alert', 'Pre-alerts', 'Tell the destination agent what is coming, with a record that it was sent.'],
+        ['scale', 'Weight and volume', 'Work out dimensions, volume and chargeable weight without another website.'],
+        ['approve', 'Proof of delivery', 'Record who received the cargo and when, then close the job.'],
+      ],
+    },
     related: ['documentation', 'tracking', 'customs', 'finance-accounts'],
     faqs: [
-      ['Does Kingfisher support both air export and import?', 'Yes. Air Freight covers export and import job workflows, bookings, AWB paperwork and milestones in one module.'],
-      ['Can sales see air job status?', 'Yes. Status and milestones are shared across teams linked to the same job.'],
-      ['How do AWBs connect to documentation?', 'Documentation holds the paperwork; Air Freight owns the operational job. Both point at the same shipment record.'],
-      ['Is chargeable weight handled?', 'Jobs capture chargeable weight and related commercial fields so costing and quotations stay aligned.'],
-      ['Can we run multi-leg air moves?', 'Milestones and routing fields support the legs your team operates under one job file.'],
-      ['Does this replace a dedicated AWB portal?', 'Carrier portals remain for transmission; Kingfisher keeps the job, docs and money together.'],
+      ['Does it cover both import and export?', 'Yes. Each has its own job type, with the fields and milestones that direction needs.'],
+      ['Can sales see the status of an air job?', 'Yes. Anyone whose role allows it can open the job and see the same milestones as operations.'],
+      ['Does it follow flights automatically?', 'Your team updates the milestones. Live flight positions need a connection to a flight data provider, which we can discuss in the demo.'],
+      ['Does it replace the airline portals?', 'No. You still send bookings and airway bills through the channels your airlines use. KingFisher keeps the job, documents and charges together.'],
     ],
   },
   {
     slug: 'sea-freight',
     name: 'Sea Freight',
-    footerLabel: 'Sea FCL & LCL',
-    cat: 'Operations',
-    tagline:
-      'Full-container and LCL ocean operations, vessels, containers, BL, VGM, cut-offs, customs, and delivery.',
-    outcome: 'Booking, containers, HBL / MBL, VGM, cut-offs, Arrival Notice, DO, costing, FCL and LCL on one platform.',
-    stageKind: 'routeMap',
-    stageTitle: 'Sea FCL job',
-    stageSub: 'SE-11802 · CNSHA → PKKHI · Container gated in',
-    stagePills: ['FCL Export', 'FCL Import', 'LCL Export', 'LCL Import', 'Containers', 'BL', 'VGM', 'DO'],
-    before: [
-      'FCL and LCL live in different sheets',
-      'Vessel ETAs updated by whoever last checked the line portal',
-      'BL drafts float outside the job',
+    tagline: 'FCL and LCL jobs with vessels, containers, bills of lading and cut-offs.',
+    meta: {
+      title: 'Sea Freight Software for FCL and LCL',
+      description:
+        'Manage FCL and LCL import and export with containers, bills of lading, cut-off dates, arrival notices and costing on one job. See KingFisher in a demo.',
+    },
+    title: 'Sea freight software for FCL and LCL',
+    text: 'Keep the vessel, containers, bills of lading, cut-off dates and charges on one job that every team can read.',
+    screen: 'film-sea',
+    layout: 'panel',
+    facts: [
+      ['Four job types', 'FCL and LCL, each for import and export'],
+      ['Container details', 'Numbers, seals, weights and VGM on the job'],
+      ['Import and export papers', 'Bills of lading, arrival notices and delivery orders'],
     ],
-    after: [
-      'FCL and LCL export/import jobs with container and vessel context',
-      'VGM, cut-offs, Arrival Notice and DO on the operational file',
-      'Customs handoff and inland haul when needed, same continuum',
-    ],
-    steps: [
-      [
-        'Open the ocean job',
-        'Convert an approved sea quotation or create Sea Export / Import FCL or LCL from booking or inbound advice.',
+    problem: {
+      title: 'Stop comparing the spreadsheet with the shipping line',
+      before: [
+        'FCL and LCL shipments live in different sheets',
+        'Arrival dates depend on who last checked the line’s website',
+        'Draft bills of lading travel separately from the job',
       ],
-      [
-        'Vessel, containers & cut-offs',
-        'Confirm POL / POD, vessel, voyage, ETD / ETA, containers, seals, stuffing plan and VGM.',
+      after: [
+        'FCL and LCL jobs appear in the same list',
+        'The current dates sit on the job for everyone to see',
+        'Bills of lading are prepared from the job itself',
       ],
-      [
-        'BL & Arrival Notice',
-        'Issue HBL / MBL and export packs; on import manage Arrival Notice, discharge and CY / CFS status.',
+    },
+    panel: {
+      title: 'Every sea job in one list',
+      text: 'Filter by status, route or customer and open the job you need.',
+      screen: 'film-modes',
+      points: [
+        ['Cut-off dates', 'Documents, VGM and container yard dates in one place.'],
+        ['LCL costs', 'Share consolidation costs between the shipments inside.'],
+        ['Customs', 'Track clearance on the job, or open a linked clearance job.'],
+        ['Inland delivery', 'Continue by road without starting a new file.'],
       ],
-      [
-        'Customs & DO',
-        'File or track customs on the job or via Customs Clearance; issue Delivery Order; arrange inland haul if needed.',
+    },
+    steps: {
+      title: 'How a sea job runs',
+      items: [
+        ['Open the job', 'Convert an approved quotation, or start from a booking or arrival advice.'],
+        ['Add vessel and containers', 'Record ports, voyage, dates, containers, seals and VGM.'],
+        ['Prepare documents', 'Issue the bill of lading for export, or the arrival notice for import.'],
+        ['Clear and release', 'Follow customs clearance and issue the delivery order.'],
+        ['Invoice and close', 'Bill the charges, confirm delivery and the empty return.'],
       ],
-      [
-        'Cost, invoice & close',
-        'Prorate LCL costs when used; invoice from the job; confirm delivery / empty return and close.',
+    },
+    intro: { title: 'What does sea freight software do?', text: 'It gives every ocean shipment one job with its vessel, containers, bills of lading, cut-off dates and charges. FCL and LCL teams work in the same list, and customers can follow progress without calling the office.' },
+    explorer: {
+      title: 'From booking to empty return',
+      text: 'Choose a stage to see it in the system.',
+      items: [
+        { screen: 'page-containers', title: 'Containers', text: 'Record container numbers, seals, weights and VGM against the job, and follow the status of each one.' },
+        { screen: 'page-documents', title: 'Bills of lading and papers', text: 'Keep house and master bills, arrival notices and delivery orders together, with access set for each file.' },
+        { screen: 'film-costing', title: 'Ocean and local charges', text: 'Enter sale and cost for freight, terminal, customs and haulage in the same table.' },
+        { screen: 'film-stages', title: 'Everything linked', text: 'Open the quotation, shipment, invoices and notes from the job, without searching for the reference.' },
       ],
-    ],
-    features: [
-      ['FCL & LCL · Export & Import', 'Four ocean paths with mode-aware fields on one platform.'],
-      ['Containers · VGM · Cut-offs', 'Equipment and sailing data stay on the job.'],
-      ['HBL / MBL · Arrival Notice · DO', 'Ocean instruments linked to Documentation.'],
-      ['CFS via LCL / warehouse', 'Consolidation and de-stuff handoffs without a separate CFS product claim.'],
-    ],
-    metric: 'FCL + LCL',
-    metricSub: 'Container → CY → vessel → POD → customs → delivery',
-    quote: 'We finally stopped maintaining one sheet for FCL and another for LCL.',
-    quoteBy: 'Sea Ops Manager · Regional forwarder',
+    },
+    gallery: {
+      title: 'What happens after the vessel sails',
+      text: 'Customers, accounts and managers all need answers. Each finds them in the same job.',
+      items: [
+        { screen: 'film-track', title: 'Public tracking', text: 'Anyone with the reference can see the route and the latest milestone.' },
+        { screen: 'film-shipment', title: 'Customer portal', text: 'Customers download their bill of lading and see what has been completed.' },
+        { screen: 'film-invoice', title: 'Sales invoice', text: 'The agreed charges become invoice lines.' },
+        { screen: 'film-profit', title: 'Job profit', text: 'Sale, cost and margin are ready before the file is closed.' },
+      ],
+    },
+    tools: {
+      title: 'Dates and documents under control',
+      text: 'The details that cost money when they are missed.',
+      items: [
+        ['alert', 'Demurrage alerts', 'See which containers are close to the end of their free time.'],
+        ['file', 'Arrival notices', 'Prepare the notice from the job and send it to the consignee.'],
+        ['stamp', 'Delivery orders', 'Issue the order once cargo is cleared and charges are settled.'],
+        ['layers', 'House and master jobs', 'Link the consignments in a consolidation to their master shipment.'],
+      ],
+    },
     related: ['nvocc', 'customs', 'documentation', 'tracking'],
     faqs: [
-      ['Do you support both FCL and LCL?', 'Yes, FCL and LCL import and export with mode-specific operational fields.'],
-      ['Where do BL drafts live?', 'Operational status sits on the Sea job; Documentation manages BL/HBL paperwork against that job.'],
-      ['Can NVOCC voyages link here?', 'NVOCC is voyage-centric; Sea Freight is forwarder ocean jobs. Teams often run both.'],
-      ['How are vessel ETAs tracked?', 'Vessel and voyage fields plus milestones keep ETA updates on the job.'],
-      ['Is container tracking included?', 'Container IDs and movement milestones live on the job; pair with Shipment Tracking for customer-facing status.'],
-      ['Does finance see ocean costs?', 'Yes. Job costing and vendor costs flow into Finance and Accounts from the same job.'],
+      ['What is the difference between Sea Freight and NVOCC?', 'Sea Freight follows a customer’s shipment. NVOCC follows a voyage that carries many bookings. Companies that do both can use both.'],
+      ['Are vessel dates updated automatically?', 'Your team keeps the dates on the job. Live vessel positions need a connection to a vessel data provider, which we can discuss in the demo.'],
+      ['Can customers follow their containers?', 'Yes. They see milestones in the customer portal or on the public tracking page.'],
+      ['Do sea freight costs reach accounts?', 'Yes. Costs entered on the job are used for purchase invoices, sales invoices and job profit.'],
     ],
   },
   {
     slug: 'nvocc',
     name: 'NVOCC',
-    cat: 'Operations',
-    tagline: 'Operate as the carrier, voyages, bookings, load lists, HBL, space, and voyage profitability.',
-    outcome: 'Voyage control, enquiry & booking, load list, HBL, pre-alert / DO and voyage P&L on one board.',
-    stageKind: 'voyageHud',
-    stageTitle: 'Voyage control',
-    stageSub: 'VY-440 · CMA CGM · Karachi cut-off Tue 18:00',
-    stagePills: ['Voyages', 'Bookings', 'Load list', 'HBL', 'Space / utilization', 'Voyage P&L'],
-    before: [
-      'Load lists in Excel, HBLs in Word, P&L nowhere',
-      'Pre-alerts sent late because nobody owns the voyage view',
-      'Profitability calculated after the voyage sails',
-    ],
-    after: [
-      'Voyage board with bookings and load list',
-      'HBL / pre-alert / DO status on the voyage',
-      'Voyage P&L visible while bookings are still open',
-    ],
-    steps: [
-      [
-        'Open the voyage',
-        'Maintain vessel / voyage master, ports, ETD / ETA and capacity context; capture NVOCC enquiries and tariffs.',
+    tagline: 'Voyages, bookings, load lists, house bills and voyage profit.',
+    meta: {
+      title: 'NVOCC Software for Voyages and Bookings',
+      description:
+        'NVOCC software for voyages, bookings, load lists, house bills of lading and voyage profit. See cut-offs and capacity for each sailing in one place.',
+    },
+    title: 'NVOCC software built around the voyage',
+    text: 'Plan the sailing, fill it with bookings, issue house bills and see the profit while there is still time to act.',
+    screen: 'page-voyages',
+    layout: 'rows',
+    rows: {
+      title: 'Everything for one sailing in one place',
+      items: [
+        { screen: 'page-voyage', title: 'Voyage and cut-offs', text: 'Set the vessel, ports and capacity, with cut-off dates for documents, VGM, container yard and cargo.' },
+        { screen: 'page-bookings', title: 'Bookings and load list', text: 'See each shipper, consignee and cargo size against the voyage, then build the load list by container.' },
+        { screen: 'film-invoice', title: 'Billing', text: 'Invoice each booking from the charges on its job. Income and costs add up to the profit of the voyage.' },
       ],
-      [
-        'Bookings → load list',
-        'Create bookings (portal accept where enabled), convert to NVOCC jobs, and build the load list by vessel, voyage and container.',
+    },
+    steps: {
+      title: 'From schedule to closed voyage',
+      items: [
+        ['Open the voyage', 'Enter the vessel, ports, dates, capacity and tariffs.'],
+        ['Take bookings', 'Record enquiries, confirm bookings and turn them into jobs.'],
+        ['Build the load list', 'Assign bookings to containers and follow cargo as it arrives.'],
+        ['Issue documents', 'Prepare house bills, pre-alerts and delivery orders.'],
+        ['Check the result', 'Review voyage profit, invoice the jobs and close.'],
       ],
-      [
-        'HBL · pre-alert · DO',
-        'Issue HBL, pre-alerts and delivery orders from the job; track voyage execution and milestones.',
+    },
+    problem: {
+      title: 'Know the result before the vessel sails',
+      before: [
+        'Load lists are kept in one file and house bills in another',
+        'Pre-alerts go out late because nobody sees the full voyage',
+        'Profit is worked out after the vessel has left',
       ],
-      [
-        'Voyage P&L & reports',
-        'Review voyage / job P&L, invoice, close jobs and run NVOCC module reports.',
+      after: [
+        'Bookings, load list and house bills belong to the voyage',
+        'Cut-off dates are visible to everyone who works on it',
+        'Voyage profit changes as bookings and costs are added',
       ],
-    ],
-    features: [
-      ['Voyage control', 'Treat the voyage as the operating spine for NVOCC work.'],
-      ['Enquiry · booking · load list', 'Confirmed, pending and cut-off risk in one view.'],
-      ['HBL · pre-alert · DO', 'Documentation steps owned against voyage context.'],
-      ['Voyage P&L', 'Revenue and cost while bookings are open, not an airline-style space RMS.'],
-    ],
-    metric: 'Voyage P&L',
-    metricSub: 'Space held → HBL draft → load list locked → P&L live → pre-alerts queued',
-    quote: 'Our NVOCC desk finally manages voyages and paperwork from one board.',
-    quoteBy: 'NVOCC Manager · Ocean consolidator',
+    },
+    intro: { title: 'What does NVOCC software do?', text: 'It organises your work around the sailing. Capacity, enquiries, bookings, containers, house bills and costs belong to a voyage, so you can see how full it is and what it earns before it departs.' },
+    explorer: {
+      title: 'Run the sailing from one place',
+      text: 'Choose a topic to see it in the system.',
+      items: [
+        { screen: 'page-loadlist', title: 'Load list', text: 'See each booking with its container, seal, weight and loading status.' },
+        { screen: 'page-tariffs', title: 'Tariffs', text: 'Keep your rates by route and use them when you price an enquiry.' },
+        { screen: 'film-modes', title: 'Jobs', text: 'Confirmed bookings become jobs that sit beside the rest of your freight work.' },
+      ],
+    },
+    gallery: {
+      title: 'Close the voyage with the full picture',
+      items: [
+        { screen: 'page-documents', title: 'House bills and pre-alerts', text: 'Issue house bills from the booking details, then send pre-alerts and delivery orders from the job.' },
+        { screen: 'page-reports', title: 'Voyage reports', text: 'Compare use of space and profit by voyage and trade lane.' },
+      ],
+    },
+    tools: {
+      title: 'Built for each department in turn',
+      text: 'A booking moves from one team to the next with nothing left behind.',
+      items: [
+        ['people', 'Customer service', 'Records the enquiry and checks what the customer needs.'],
+        ['form', 'Sales', 'Prices the booking from your tariffs and sends the offer.'],
+        ['container', 'Operations', 'Assigns containers, updates the load list and follows loading.'],
+        ['bill', 'Documents and accounts', 'Issue the house bill, confirm payment and close the job.'],
+      ],
+    },
     related: ['sea-freight', 'documentation', 'finance-accounts', 'reports'],
     faqs: [
-      ['Is NVOCC separate from Sea Freight?', 'Yes. NVOCC is voyage-centric for consolidators; Sea Freight is forwarder job-centric.'],
-      ['Can we track HBL issuance?', 'HBL and related docs are managed with Documentation against the voyage and bookings.'],
-      ['Do load lists export?', 'Load lists live in-platform as the operational source.'],
-      ['How is voyage profit calculated?', 'Revenue and costs attached to voyage bookings roll into voyage-level profitability views.'],
-      [
-        'Is this advanced space utilization / yield?',
-        'Kingfisher covers voyage control, load lists and voyage P&L, not airline-style space revenue management.',
-      ],
-      ['Who should use this module?', 'NVOCC operators and forwarders running consolidation voyages with HBL issuance.'],
+      ['Is NVOCC separate from Sea Freight?', 'Yes. NVOCC is organised by voyage. Sea Freight is organised by the customer’s shipment.'],
+      ['How is voyage profit worked out?', 'Income and costs recorded on the bookings and jobs of a voyage are added together.'],
+      ['Does it set freight rates by demand?', 'No. It holds your tariffs, capacity and voyage profit. It does not change prices automatically.'],
+      ['Can agents use it?', 'Agents can be recorded on voyages and jobs. Access for outside parties is agreed during setup.'],
     ],
   },
   {
     slug: 'land-courier',
     name: 'Land & Courier',
-    cat: 'Operations',
-    tagline: 'Road transport and courier movements, pickup, assignment, in-transit tracking, and POD.',
-    outcome:
-      'Pickup, vehicle / trucker assignment or transport handoff, in transit, border when used, delivery and POD on the job.',
-    stageKind: 'podRun',
-    stageTitle: 'Land job',
-    stageSub: 'LD-9021 · Karachi → Lahore · Out for delivery',
-    stagePills: ['Road freight', 'Courier', 'Pickup', 'In transit', 'POD', 'Transport handoff'],
-    before: [
-      'Land moves tracked only in a driver WhatsApp group',
-      'Courier consignments never hit finance cleanly',
-      'No shared milestone language with international jobs',
-    ],
-    after: [
-      'Land and courier jobs with parties, route and status',
-      'Transport request handoff when the move leaves the freight desk',
-      'POD captured on the same job file as costing and invoice',
-    ],
-    steps: [
-      [
-        'Create the road / courier job',
-        'Raise from quote or department hub; set origin / destination, dates, freight terms and vehicle type.',
+    tagline: 'Road and courier jobs from pickup to proof of delivery.',
+    meta: {
+      title: 'Road Freight and Courier Job Software',
+      description:
+        'Manage road freight and courier jobs from pickup to proof of delivery, with transporters, border steps and costs on the same file. Book a KingFisher demo.',
+    },
+    title: 'Road and courier jobs, from pickup to proof of delivery',
+    text: 'Give domestic and cross-border movements the same proper job file as your air and sea shipments.',
+    screen: 'page-land',
+    layout: 'cards',
+    steps: {
+      title: 'How a road or courier job runs',
+      items: [
+        ['Create the job', 'Enter the route, parties, cargo and service.'],
+        ['Assign the movement', 'Add the transporter, driver and vehicle, or pass it to your transport team.'],
+        ['Track the trip', 'Record pickup, transit and border milestones.'],
+        ['Confirm delivery', 'Save the receiver’s name, date and proof of delivery, then invoice.'],
       ],
-      [
-        'Assign or hand off',
-        'Assign trucker, driver, vehicle and trailer, or pass the job to Transport handoff.',
+    },
+    cards: {
+      title: 'What each job holds',
+      items: [
+        ['Route and dates', 'Collection point, destination, planned dates and progress.'],
+        ['Transporter details', 'Haulier, driver, vehicle and trailer.'],
+        ['Border information', 'Declaration, HS code and cargo value for cross-border trips.'],
+        ['Costs and charges', 'Haulage costs and customer charges, ready for accounts.'],
       ],
-      [
-        'Pickup → in transit',
-        'Confirm pickup; update in transit; for cross-border moves capture declaration / HS / value and border milestones.',
+    },
+    panel: {
+      title: 'Transporters see the jobs you assign to them',
+      text: 'Hauliers sign in to their own portal, so instructions do not get lost in chat messages.',
+      screen: 'film-vendor-jobs',
+      points: [
+        ['Assigned jobs', 'Only the work you have given them.'],
+        ['Documents', 'The papers needed for the trip.'],
+        ['Purchase invoices', 'Sent in for your team to check.'],
+        ['Payments', 'Due dates and status in one view.'],
       ],
-      [
-        'Deliver · POD · close',
-        'Deliver cargo; capture POD (date, received by, delivered by, remarks); cost, invoice and close.',
+    },
+    intro: { title: 'What is a road and courier job?', text: 'It is one file for a movement by truck or courier: the route, transporter, driver, vehicle, cargo, papers, charges and proof of delivery. It can stand alone or continue an air or sea shipment.' },
+    explorer: {
+      title: 'Follow the trip from the office',
+      text: 'Choose a topic to see it in the system.',
+      items: [
+        { screen: 'page-land-documents', title: 'Trip papers', text: 'Keep the consignment note, invoice and proof of delivery on the job, and share them with the transporter.' },
+        { screen: 'page-land-costing', title: 'Haulage costs', text: 'Record the truck, border and handling charges beside what the customer pays.' },
+        { screen: 'film-modes', title: 'All movements in one list', text: 'Road and courier jobs appear with your air and sea work, with the same filters.' },
       ],
-    ],
-    features: [
-      ['Road freight & courier jobs', 'Domestic and cross-border land moves as first-class jobs.'],
-      ['Assignment or transport handoff', 'Vehicle / trucker on the job, not a full fleet TMS.'],
-      ['Pickup · in transit · POD', 'Shared milestones with international modes.'],
-      ['Costing on the same file', 'Haulage and courier charges feed Finance.'],
-    ],
-    metric: 'One model',
-    metricSub: 'Warehouse → pickup → in transit → border → delivery → POD',
-    quote: 'Domestic trucking finally shows up next to our ocean jobs, same discipline.',
-    quoteBy: 'Branch Manager · Forwarder network',
+    },
+    gallery: {
+      title: 'Work with transporters without the phone calls',
+      items: [
+        { screen: 'film-vendor-invoice', title: 'Invoices sent to you directly', text: 'The transporter enters the amount and attaches the invoice. Your team checks it before it reaches accounts.' },
+        { screen: 'film-vendor-due', title: 'Payments they can check', text: 'Transporters see what is due and when, so they do not need to ask your accounts team.' },
+      ],
+    },
+    tools: {
+      title: 'Details that keep a trip moving',
+      text: 'Each one is recorded on the job.',
+      items: [
+        ['truck', 'Driver and vehicle', 'Save the driver, vehicle and trailer used for the trip.'],
+        ['map', 'Border milestones', 'Mark when the truck reaches the border and when it is cleared.'],
+        ['list', 'Transport requests', 'Pass a job to your transport team and follow it from assigned to delivered.'],
+        ['approve', 'Proof of delivery', 'Keep the receiver, date, remarks and signed document.'],
+      ],
+    },
     related: ['tracking', 'warehouse', 'documentation', 'finance-accounts'],
     faqs: [
-      [
-        'Is this a full fleet TMS?',
-        'No. Position as land & courier jobs + transport handoff, not a fleet TMS / routing engine.',
-      ],
-      ['Is Land separate from Courier?', 'Both share the job model with fields suited to trucking vs consignments.'],
-      ['Can transporters be vendors?', 'Yes. Carriers and haulage partners tie into job costs via vendor parties and the vendor portal.'],
-      ['Does this cover last-mile only?', 'It covers domestic land and courier jobs your operation runs, not a consumer parcel marketplace.'],
-      ['How does tracking work?', 'Use Shipment Tracking milestones on the land/courier job.'],
-      ['Is POD captured?', 'Delivery milestones and documentation hold proof artifacts against the job.'],
+      ['Is this fleet management software?', 'No. It manages transport jobs. It does not plan routes, track vehicles by GPS or handle vehicle maintenance.'],
+      ['Are road freight and courier separate?', 'They are separate job types that work in the same way, with fields suited to trucks or consignments.'],
+      ['Can we use outside transporters?', 'Yes. Record them as vendors, attach their costs to the job and give them access to the vendor portal.'],
+      ['Is proof of delivery stored?', 'Yes. The delivery details and document are kept on the job.'],
     ],
   },
   {
     slug: 'customs',
     name: 'Customs Clearance',
-    cat: 'Operations',
-    tagline: 'Declarations, exams, holds, and release, clearance stages on the operational shipment.',
-    outcome: 'Docs checklist, HS classify, declaration, duty, exam / hold, cleared, DO and invoice on one clearance file.',
-    stageKind: 'clearance',
-    stageTitle: 'Clearance desk',
-    stageSub: 'CC-3310 · Import · Under examination',
-    stagePills: ['Declaration', 'Exam / Hold', 'Duty', 'Cleared', 'DO'],
-    before: [
-      'Clearance status only in the broker’s private tracker',
-      'Ops learns about holds when the customer calls',
-      'Documents re-requested because versions diverge',
+    tagline: 'Checklists, declarations, duties, holds and release.',
+    meta: {
+      title: 'Customs Clearance Software',
+      description:
+        'Manage customs clearance jobs with document checklists, HS codes, declarations, duties, holds and release status that your whole team can see.',
+    },
+    title: 'Customs clearance your whole team can follow',
+    text: 'Track documents, declarations, duties, examinations and release on the shipment, not in a private spreadsheet.',
+    screen: 'page-customs',
+    layout: 'panel',
+    facts: [
+      ['Linked or on its own', 'Attach clearance to a freight job or run it alone'],
+      ['HS codes by line', 'Classify each cargo line before you declare'],
+      ['Holds in view', 'Operations and customer service see them too'],
     ],
-    after: [
-      'Clearance workflow on the shipment or dedicated CC job',
-      'Holds and examination status visible to ops, CS and portal invitees',
-      'Duty, release / DO and agency invoice on the same continuum',
-    ],
-    steps: [
-      [
-        'Open the clearance file',
-        'Create a Customs Clearance job or attach clearance to a freight job; complete the documents checklist.',
+    problem: {
+      title: 'Find out about a hold before the customer does',
+      before: [
+        'Only the broker knows the clearance status',
+        'Operations hears about a hold when the customer calls',
+        'Documents are requested twice because versions differ',
       ],
-      [
-        'Classify & declare',
-        'Enter cargo lines, classify HS codes, prepare and file the customs declaration (BOE / entry).',
+      after: [
+        'Each stage of clearance is visible on the job',
+        'Queries, holds and examinations are recorded as they happen',
+        'The checklist shows which documents are still missing',
       ],
-      [
-        'Duty · exam · hold',
-        'Assess duties, raise payment request, mark duty paid; handle examination, queries and holds if raised.',
+    },
+    panel: {
+      title: 'Clearance papers stay with the shipment',
+      text: 'Upload each document once, then decide who is allowed to see it.',
+      screen: 'page-customs-documents',
+      points: [
+        ['Document checklist', 'See what has arrived and what is missing.'],
+        ['Declaration details', 'Prepared from the cargo lines and HS codes.'],
+        ['Duties', 'Request payment and record when duty is paid.'],
+        ['Agency invoice', 'Bill your clearance fees from the job.'],
       ],
-      [
-        'Clear · DO · invoice',
-        'Clear the shipment, issue release / Delivery Order, generate customs agency invoice and close.',
+    },
+    steps: {
+      title: 'How a clearance job runs',
+      items: [
+        ['Open the file', 'Create a clearance job or start from a freight job.'],
+        ['Collect documents', 'Complete the checklist and classify the goods.'],
+        ['Declare', 'Prepare the declaration and record its reference.'],
+        ['Resolve and pay', 'Handle queries, examinations and duty payment.'],
+        ['Release and bill', 'Record clearance, issue the delivery order and invoice.'],
       ],
-    ],
-    features: [
-      ['Docs checklist · HS classify', 'Clearance prep tied to Documentation.'],
-      ['Declaration · duty · exam / hold', 'Stages visible beyond the customs desk.'],
-      ['Cleared · DO', 'Release into delivery milestones and Land & Courier when needed.'],
-      ['Portal visibility', 'Invited customers can follow CC progress where enabled.'],
-    ],
-    metric: 'Shared status',
-    metricSub: 'Job → declaration → exam / hold → release → DO → delivery handoff',
-    quote: 'When a shipment went into exam, sales knew before the consignee called us.',
-    quoteBy: 'Customs Manager · Brokerage + forwarding',
+    },
+    intro: { title: 'What does customs clearance software do?', text: 'It turns each clearance into a job with a clear list of documents, cargo lines, HS codes, duties and stages. Everyone can see what is finished, what is missing and what customs has asked for.' },
+    explorer: {
+      title: 'See where each clearance stands',
+      text: 'Choose a topic to see it in the system.',
+      items: [
+        { screen: 'page-documents', title: 'Documents by shipment', text: 'Check which papers have arrived and choose who can open them.' },
+        { screen: 'film-modes', title: 'Clearance beside freight', text: 'Clearance jobs appear in the same list as the air, sea and road jobs they support.' },
+        { screen: 'page-notifications', title: 'Changes that need a reply', text: 'New documents and updates appear as notifications, so a query is not left in one inbox.' },
+      ],
+    },
+    gallery: {
+      title: 'Keep the importer informed',
+      items: [
+        { screen: 'film-shipment', title: 'Progress in the portal', text: 'Invited customers follow their own shipment and download permitted documents.' },
+        { screen: 'page-users', title: 'Access by role', text: 'Give declarants, operations and accounts the parts of the job they need.' },
+      ],
+    },
+    tools: {
+      title: 'Who does what on a clearance job',
+      text: 'One job, with a clear part for each team.',
+      items: [
+        ['form', 'Sales', 'Quotes the agency fee and records the customer’s acceptance.'],
+        ['stamp', 'Operations', 'Completes the checklist, classifies the goods and handles queries.'],
+        ['money', 'Accounts', 'Requests duty payment and records when it is paid.'],
+        ['people', 'Customer', 'Provides documents and follows progress through the portal.'],
+      ],
+    },
     related: ['documentation', 'sea-freight', 'air-freight', 'tracking'],
     faqs: [
-      ['Is this a filing gateway?', 'Kingfisher orchestrates clearance work and status. Transmission to customs systems depends on local integration.'],
-      ['Can customs brokers use Kingfisher alone?', 'Yes. Customs Brokers is a first-class solution persona with clearance-centric modules.'],
-      ['How do holds surface?', 'Clearance status and notes sit on the job so other roles see blockers without a separate chat.'],
-      ['Does it work with air and sea?', 'Clearance links to the operational job regardless of mode.'],
-      ['Where do supporting docs live?', 'Documentation holds the files; Customs Clearance tracks the process against them.'],
-      ['Can we report clearance cycle time?', 'Reports & Analytics can include operational timing once milestones are maintained.'],
+      ['Does KingFisher submit declarations to customs?', 'KingFisher manages the clearance work and its status. Direct submission depends on the customs system in your country and needs its own connection, so please raise it in the demo.'],
+      ['Can a customs broker use it without freight jobs?', 'Yes. Clearance jobs can run on their own, with documents and invoicing.'],
+      ['Can customers see clearance progress?', 'Yes. Customers you invite can follow the clearance of their own shipments in the portal.'],
+      ['Does it work for air and sea?', 'Yes. Clearance can be linked to a job in any freight mode.'],
     ],
   },
   {
     slug: 'documentation',
     name: 'Documentation',
-    cat: 'Operations',
-    tagline:
-      'Shipment paperwork, BL / AWB workflows, pre-alerts, EDI, and operational uploads, on the job and in one docs hub.',
-    outcome:
-      'Job document packs, pre-alerts, regional EDI, bulk uploads, charge templates and closed-job DO / BL updates.',
-    stageKind: 'docPack',
-    stageTitle: 'Doc pack',
-    stageSub: 'SE-11802 · Draft BL · Pre-alert queued',
-    stagePills: ['BL / AWB', 'Pre-alert', 'EDI', 'Bulk uploads', 'Charge templates', 'Closed-job updates'],
-    before: [
-      'Docs scattered across email, desktop folders and WhatsApp',
-      'Wrong draft sent to the line or the customer',
-      'No checklist of what is still missing before cut-off',
-    ],
-    after: [
-      'Document packs and checklists per job',
-      'Pre-alerts and regional EDI from one Documentation hub',
-      'Bulk ops updates and closed-job DO / BL corrections without reopening chaos',
-    ],
-    steps: [
-      [
-        'Open docs on the job',
-        'From the live job, open Documents and section files for the shipment set.',
+    tagline: 'Bills of lading, airway bills, pre-alerts and shipment papers.',
+    meta: {
+      title: 'Freight Documentation Software',
+      description:
+        'Create bills of lading, airway bills, arrival notices and delivery orders from the job, store shipment papers and control who can open them.',
+    },
+    title: 'Freight documents created from the job',
+    text: 'Use the details you have already entered to prepare shipment papers, then share them with the right people.',
+    screen: 'page-documents',
+    layout: 'rows',
+    rows: {
+      title: 'One set of papers for every shipment',
+      items: [
+        { screen: 'film-sea', title: 'Prepare', text: 'Create bills of lading, airway bills, arrival notices, delivery orders, packing lists and labels from the job details.' },
+        { screen: 'page-air-documents', title: 'Control access', text: 'Choose for each file whether customers and vendors can see it, and whether they can download it.' },
+        { screen: 'film-shipment', title: 'Share', text: 'Customers download permitted documents from their own portal, so nobody has to resend attachments.' },
       ],
-      [
-        'Generate mode packs',
-        'Produce HAWB, MAWB, HBL, MBL, Arrival Notice, DO, VGM, packing list, commercial invoice, POD and labels as needed.',
+    },
+    steps: {
+      title: 'How documents move with the job',
+      items: [
+        ['Open the job', 'Find every file for the shipment in one place.'],
+        ['Create the papers', 'Generate the documents that freight mode needs.'],
+        ['Send pre-alerts', 'Notify your agent and record that it was sent.'],
+        ['Correct if needed', 'Update a delivery order or bill of lading, even on a closed job.'],
       ],
-      [
-        'Pre-alert & EDI',
-        'Send pre-alerts; run regional EDI / compliance tools (BOE, Bayan, CCN, CGM, eQO, IAL, UAE MPCI, etc.).',
+    },
+    problem: {
+      title: 'Send the right version the first time',
+      before: [
+        'Files are spread across email, desktops and chat',
+        'An old draft reaches the shipping line or customer',
+        'Nobody knows which papers are missing before cut-off',
       ],
-      [
-        'Bulk ops & templates',
-        'Bulk-update container numbers, transport charges, truck positions or tracking ingest; apply charge templates / bulk cost.',
+      after: [
+        'Every file is attached to the shipment it belongs to',
+        'Documents are created from the current job details',
+        'The job shows what has been uploaded',
       ],
-      [
-        'Closed-job updates & reports',
-        'Update DO or BL status on closed jobs when required; review Documentation ops reports.',
+    },
+    intro: { title: 'What is freight documentation software?', text: 'It creates shipment papers from details already on the job, then stores them with the shipment. Your team corrects a name or weight once, and the next document uses the corrected information.' },
+    explorer: {
+      title: 'The right papers for each kind of job',
+      text: 'Choose a type to see it in the system.',
+      items: [
+        { screen: 'page-customs-documents', title: 'Customs papers', text: 'Prepare the entry pack and keep the invoice, packing list and certificates beside it.' },
+        { screen: 'page-land-documents', title: 'Road papers', text: 'Keep the consignment note and signed proof of delivery together.' },
+        { screen: 'film-stages', title: 'Find them from the job', text: 'Open documents, bills of lading, notes and invoices from the same set of buttons.' },
       ],
-    ],
-    features: [
-      ['BL / AWB on the job', 'Ocean and air instruments tracked against the shipment.'],
-      ['Pre-alert · EDI', 'Operational send status plus regional compliance tooling.'],
-      ['Bulk uploads · charge templates', 'Ops data and cost entry without spreadsheet sprawl.'],
-      ['Closed-job DO / BL updates', 'Correct instruments after close without a parallel tracker.'],
-    ],
-    metric: '0 orphan docs',
-    metricSub: 'every pack linked to a shipment job',
-    quote: 'We cut “which BL is final?” messages to nearly zero.',
-    quoteBy: 'Documentation Lead · Ocean forwarder',
+    },
+    gallery: {
+      title: 'Share files without losing control',
+      items: [
+        { screen: 'film-vendor-jobs', title: 'Vendors see only their jobs', text: 'A transporter opens the papers for the work you assigned and nothing else.' },
+        { screen: 'page-users', title: 'Your staff see what their role allows', text: 'Set who can prepare, edit and release documents.' },
+      ],
+    },
+    tools: {
+      title: 'Less repeated work for the documents desk',
+      text: 'Update many jobs at once when the change is the same.',
+      items: [
+        ['layers', 'Bulk updates', 'Upload container numbers or transport charges for several jobs together.'],
+        ['form', 'Charge templates', 'Apply a standard set of charges instead of entering each line.'],
+        ['alert', 'Pre-alerts', 'Send shipment details to the agent and keep proof on the job.'],
+        ['secure', 'Private storage', 'Files open only for signed-in users who have permission.'],
+      ],
+    },
     related: ['air-freight', 'sea-freight', 'nvocc', 'customs'],
     faqs: [
-      ['Is this a DMS like SharePoint?', 'It is operational documentation on the freight job, not a general file share.'],
-      ['Can we store customer invoices?', 'Commercial and operational docs attach to the job; Finance handles billing documents.'],
-      ['Who can edit drafts?', 'Access follows Administration & Access permissions by role.'],
-      ['Does it cover HBL and HAWB?', 'Yes, against NVOCC, air and sea jobs.'],
-      ['How do pre-alerts work?', 'Pre-alert status is tracked on the job so ops knows what has been sent.'],
-      ['Can CS download packs?', 'Authorized roles access job documentation without ops forwarding email attachments.'],
+      ['Which documents can we create?', 'House and master airway bills and bills of lading, arrival notices, delivery orders, packing lists, commercial invoices and labels, among others. Bring your own formats to the demo.'],
+      ['Can customers download documents?', 'Yes, but only the files you allow for their own shipments.'],
+      ['Does it send data electronically to customs or shipping lines?', 'Some regional data formats are supported. Live submission varies by country and needs its own setup, so tell us which you use.'],
+      ['Who can edit a draft?', 'Only staff whose role allows it.'],
     ],
   },
   {
     slug: 'warehouse',
     name: 'Warehouse',
-    cat: 'Operations',
-    tagline: 'Receiving, handling, inventory, and release, warehouse / CFS activity connected to the freight job.',
-    outcome: 'Gate-in, ASN → GRN, inventory, GDO / GDN, storage charges and onward dispatch on the job continuum.',
-    stageKind: 'yardGrid',
-    stageTitle: 'Warehouse activity',
-    stageSub: 'WH-778 · Cartons received · Putaway pending',
-    stagePills: ['Gate-in', 'Handling', 'Inventory', 'GDO', 'Storage', 'Onward dispatch'],
-    before: [
-      'Warehouse notes never make it back to the job file',
-      'CFS inventory and forwarding ops disagree on counts',
-      'Demurrage conversations start without a timeline',
-    ],
-    after: [
-      'ASN → GRN → stock lots visible to ops',
-      'GDO / GDN and storage charges linked to costing',
-      'Release into Land & Courier or consignee delivery on the same continuum',
-    ],
-    steps: [
-      [
-        'Configure & ASN',
-        'Set warehouse settings, SKUs / items and storage rules; create an ASN for expected inbound cargo.',
+    tagline: 'Receiving, stock, storage charges and dispatch linked to freight jobs.',
+    meta: {
+      title: 'Freight Warehouse Software',
+      description:
+        'Receive cargo, track stock and storage, dispatch goods and bill storage charges, all linked to the freight job. Warehouse software for forwarders and CFS.',
+    },
+    title: 'Warehouse work linked to the freight job',
+    text: 'Record what arrives, where it is stored and when it leaves, so the warehouse and the freight desk agree.',
+    screen: 'page-warehouse',
+    layout: 'rows',
+    rows: {
+      title: 'From the gate to the outgoing truck',
+      items: [
+        { screen: 'page-asn', title: 'Expect and receive', text: 'Enter expected deliveries, record unloading, and create the goods receipt when the cargo is checked.' },
+        { screen: 'page-stock', title: 'Know what you hold', text: 'See quantities by item and location, along with movements, low stock and how long goods have been stored.' },
+        { screen: 'film-costing', title: 'Charge for it', text: 'Work out storage charges from your rates and free days, then bill them with the rest of the job.' },
       ],
-      [
-        'Gate-in → GRN',
-        'Unload / gate-in; post or create GRN into stock lots; manage on-hand stock, lots and transfers.',
+    },
+    steps: {
+      title: 'How cargo moves through',
+      items: [
+        ['Announce', 'Create a notice for the cargo you expect.'],
+        ['Receive', 'Unload, check and post the goods receipt.'],
+        ['Store', 'Hold stock by lot and move it between locations.'],
+        ['Dispatch', 'Create the dispatch order and release the goods for delivery.'],
       ],
-      [
-        'GDO · storage · costing',
-        'Create GDO for outbound dispatch (customer GDN where portal-enabled); calculate storage charges and draft invoices.',
+    },
+    problem: {
+      title: 'One count for the warehouse and the office',
+      before: [
+        'Warehouse notes never reach the job',
+        'The floor and the office disagree on quantities',
+        'Storage disputes start without a clear timeline',
       ],
-      [
-        'Onward dispatch',
-        'Release cargo to road delivery or consignee; link handling / storage back to freight or warehouse job costing.',
+      after: [
+        'Receipts and dispatches carry the job number',
+        'Both teams read the same stock record',
+        'Dates in and out support every storage charge',
       ],
-    ],
-    features: [
-      ['ASN → GRN → inventory', 'Inbound truth connected to the job.'],
-      ['GDO / GDN · storage', 'Outbound and storage charges without a second WMS claim.'],
-      ['CFS via LCL / warehouse', 'Consolidation and de-stuff through job workflows, not a standalone CFS SKU.'],
-      ['Onward to Land & Courier', 'Release into road delivery milestones.'],
-    ],
-    metric: 'One timeline',
-    metricSub: 'Gate-in → receiving → putaway → pick → release → onward dispatch',
-    quote: 'Our CFS floor and forwarding desk finally argue less about what was received.',
-    quoteBy: 'Warehouse Supervisor · CFS operator',
+    },
+    intro: { title: 'What does freight warehouse software do?', text: 'It records cargo from arrival to dispatch and connects it to the freight job. The office sees what has been received, the warehouse sees what must leave, and accounts can bill storage from the same dates.' },
+    explorer: {
+      title: 'Every movement leaves a record',
+      text: 'Choose a step to see it in the system.',
+      items: [
+        { screen: 'page-receipts', title: 'Goods receipts', text: 'Each receipt shows the customer, warehouse and freight job behind the cargo.' },
+        { screen: 'page-dispatch', title: 'Dispatch orders', text: 'Release goods against an order, so nothing leaves without a record.' },
+        { screen: 'page-storage', title: 'Storage charges', text: 'Choose the customer and period, enter the free days and daily rate, and create a draft invoice.' },
+        { screen: 'film-modes', title: 'The freight jobs behind the cargo', text: 'Open the air, sea or road job to see where the goods came from and where they go next.' },
+      ],
+    },
+    gallery: {
+      title: 'Connect the warehouse to the rest of the shipment',
+      items: [
+        { screen: 'page-land', title: 'Continue by road', text: 'Create the delivery job with the same customer and cargo details.' },
+        { screen: 'film-invoice', title: 'Bill in one invoice', text: 'Add storage and handling to the freight charges the customer already expects.' },
+      ],
+    },
+    tools: {
+      title: 'Tools for the warehouse floor',
+      text: 'Simple checks that prevent long discussions later.',
+      items: [
+        ['box', 'Lots and locations', 'Know which lot arrived first and where it is stored.'],
+        ['alert', 'Low stock', 'See items that have fallen below the level you set.'],
+        ['store', 'Transfers', 'Move stock between locations with a record of both sides.'],
+        ['money', 'Free days and rates', 'Set the free period and storage rate, then calculate the charge.'],
+      ],
+    },
     related: ['land-courier', 'tracking', 'sea-freight', 'finance-accounts'],
     faqs: [
-      [
-        'Is this a full WMS?',
-        'Core warehouse handling connected to jobs. Advanced putaway rules remain partial, do not sell as enterprise WMS.',
-      ],
-      ['Can CFS operators use it?', 'Yes, via LCL / warehouse workflows, not a separate CFS product.'],
-      ['Does inventory sync to finance?', 'Handling and storage costs can feed job costing; valuation follows your finance setup.'],
-      ['How does it relate to tracking?', 'Warehouse events feed the operational timeline customers and CS care about.'],
-      ['Multi-warehouse?', 'Organization and masters configure locations your tenant operates.'],
-      ['Barcode scanning?', 'Field capture depends on implementation; activity stays job-linked.'],
+      ['Is this a full warehouse management system?', 'It covers receiving, stock, storage charges and dispatch for freight cargo. If you need automated storage rules or robotics, discuss it with us first.'],
+      ['Can container freight stations use it?', 'Yes, for receiving, consolidation, unpacking and release linked to LCL jobs.'],
+      ['Can we manage more than one warehouse?', 'Yes. Stock and documents are recorded by warehouse.'],
+      ['Can customers see goods leaving?', 'Customers can receive the delivery note through the portal when you turn that on.'],
     ],
   },
   {
     slug: 'general-trading',
     name: 'General Trading',
-    footerLabel: 'Trading',
-    badge: 'Integration',
-    cat: 'Operations',
-    tagline:
-      'Connect external trading quote requests to freight quotations and jobs, commercial intent flows into logistics on one continuum.',
-    outcome:
-      'Quote-request integration (KFPP / KFQA), sync to quotations, convert to freight jobs, then standard docs and settlement.',
-    stageKind: 'docPack',
-    stageTitle: 'Trading bridge',
-    stageSub: 'KFQA · Quote request · Freight handoff',
-    stagePills: ['Quote-request bridge', 'Quotation', 'Freight job', 'Documents', 'Settlement'],
-    before: [
-      'Trading quote requests never reach the freight desk cleanly',
-      'Ops re-keys commercial intent into a separate job tool',
-      'Docs and settlement diverge from the trading request',
-    ],
-    after: [
-      'Inbound quote requests sync into staff quotations',
-      'Approved quotes convert to air, sea or land jobs',
-      'Documentation, tracking, costing and settlement run in standard modules',
-    ],
-    steps: [
-      [
-        'Enable the bridge',
-        'Turn on the General Trading quote-request connection in tenant admin.',
+    tagline: 'Turn quote requests from a trading website into freight quotations and jobs.',
+    meta: {
+      title: 'Trading Quote Request Integration',
+      description:
+        'Bring quote requests from your trading website into KingFisher, turn them into freight quotations, and convert approved quotations into jobs.',
+    },
+    title: 'Turn trading requests into freight jobs',
+    text: 'This connection brings quote requests from your trading website into KingFisher, so your freight team can price and move the goods.',
+    screen: 'film-quote',
+    layout: 'cards',
+    steps: {
+      title: 'How the connection works',
+      items: [
+        ['Connect the website', 'An administrator turns on the quote request connection.'],
+        ['Receive requests', 'New requests from the website arrive in KingFisher.'],
+        ['Prepare a quotation', 'Your team adds the freight services and prices.'],
+        ['Convert to a job', 'After approval, open the air, sea or road job.'],
       ],
-      [
-        'Sync & map to quotation',
-        'Pull inbound commercial quote requests from the trading site / provider; map each into a staff quotation.',
+    },
+    cards: {
+      title: 'What your team gains',
+      items: [
+        ['No retyping', 'The request becomes the start of a quotation.'],
+        ['One quotation process', 'Trading requests follow the same checks as other quotations.'],
+        ['Any freight mode', 'Convert to the type of job the shipment needs.'],
+        ['Normal billing', 'Documents, tracking and invoices work as on any other job.'],
       ],
-      [
-        'Approve → convert to job',
-        'Customer / sales approve the freight quote; convert to the correct operations job (air, sea, land, etc.).',
+    },
+    panel: {
+      title: 'See where each request ended up',
+      text: 'The job keeps the link back through the quotation, so sales and operations can follow the full history.',
+      screen: 'film-stages',
+      points: [
+        ['Request', 'What the customer asked for.'],
+        ['Quotation', 'What you offered, and the reply.'],
+        ['Job', 'How the shipment is progressing.'],
+        ['Invoice', 'What was billed at the end.'],
       ],
-      [
-        'Execute the continuum',
-        'Run documentation, tracking, costing and settlement in standard modules, not a native buy/sell GT ERP.',
+    },
+    intro: { title: 'What does the trading connection do?', text: 'It moves a quote request from your trading website into KingFisher. Your freight team adds services and prices, the customer replies, and the approved quotation becomes a job. Your trading software stays as it is.' },
+    explorer: {
+      title: 'After the request arrives',
+      text: 'Choose a stage to see it in the system.',
+      items: [
+        { screen: 'film-modes', title: 'The job', text: 'An approved quotation becomes an air, sea or road job in the normal list.' },
+        { screen: 'page-documents', title: 'The documents', text: 'Invoices, packing lists and transport papers are stored on that job.' },
+        { screen: 'film-invoice', title: 'The invoice', text: 'The prices the customer accepted become the lines of the sales invoice.' },
       ],
-    ],
-    features: [
-      ['Quote-request bridge', 'KFPP / KFQA intake, not a full merchandising ERP.'],
-      ['Sync → quotation', 'Commercial intent becomes a priced freight quote.'],
-      ['Convert to freight job', 'Air, sea, land and other modes on the same continuum.'],
-      ['Docs & settlement', 'Standard Documentation and Finance after the job exists.'],
-    ],
-    metric: 'Bridge',
-    metricSub: 'Quote request → quotation → freight job → docs & settlement',
-    quote: 'We stopped re-typing trading quote requests into the freight desk.',
-    quoteBy: 'Ops Lead · Forwarder with trading partners',
+    },
+    gallery: {
+      title: 'Keep the buyer and your managers informed',
+      items: [
+        { screen: 'film-shipment', title: 'Progress for the buyer', text: 'The customer follows the shipment and downloads documents in the portal.' },
+        { screen: 'film-profit', title: 'Results for your team', text: 'See what the freight on each trading request earned.' },
+      ],
+    },
+    tools: {
+      title: 'What stays the same',
+      text: 'The connection adds a new source of work. It does not add a new way of working.',
+      items: [
+        ['people', 'Customer records', 'Requests use the same customer list as the rest of your freight work.'],
+        ['approve', 'Approval', 'A colleague can check the quotation before it is sent.'],
+        ['role', 'Access', 'Only staff with permission can handle requests.'],
+        ['chart', 'Reports', 'Quotations from trading requests appear in your sales reports.'],
+      ],
+    },
     related: ['documentation', 'sea-freight', 'air-freight', 'finance-accounts'],
     faqs: [
-      [
-        'Is this a full General Trading ERP?',
-        'No. Prefer “integration” language. Native buy/sell merchandising is not claimed equal to Air/Sea until a GT module ships.',
-      ],
-      [
-        'What can we demo today?',
-        'Admin quote-request intake into quotations and jobs, not a buy/sell inventory suite.',
-      ],
-      [
-        'Does it replace trading software?',
-        'It hands commercial requests into Kingfisher logistics. Deep GT stays with your trading stack or roadmap.',
-      ],
-      [
-        'How do docs and finance connect?',
-        'Once a freight job exists, Documentation, Tracking, Finance and Accounts work like other modes.',
-      ],
-      [
-        'Who is this for?',
-        'Forwarders and tenants that receive trading quote requests and need a clean path into Kingfisher jobs.',
-      ],
-      [
-        'Will a native GT module ship?',
-        'Treat native General Trading as roadmap until product ships it.',
-      ],
+      ['Is this a trading or inventory system?', 'No. It does not manage buying, selling or product stock. It connects trading requests to your freight work.'],
+      ['Do we have to replace our trading software?', 'No. Keep it, and use KingFisher for the freight side.'],
+      ['Which websites can it connect to?', 'This depends on how your site is built. Tell us about it when you book a demo, and we will confirm what is possible.'],
+      ['Who is it for?', 'Forwarders and trading groups that receive quote requests online and arrange the freight themselves.'],
     ],
   },
   {
     slug: 'tracking',
     name: 'Shipment Tracking',
-    cat: 'Operations',
-    tagline: 'One status story for ops, CS, and customers, milestones, movement, and delivery progress.',
-    outcome:
-      'Job Track & Trace, CS tracking, Customer Portal track, public track / widget, and POD close-out.',
-    stageKind: 'liveTrack',
-    stageTitle: 'Live milestones',
-    stageSub: 'AE-24091 · Departed DXB · Next: Arrive LHR',
-    stagePills: ['Milestones', 'Live track', 'Portal', 'Public track', 'POD'],
-    before: [
-      'CS calls ops; ops calls the agent; nobody has the same answer',
-      'Customers get conflicting ETAs from sales and operations',
-      'Exceptions discovered only when delivery fails',
-    ],
-    after: [
-      'Ops updates milestones once on the job',
-      'CS, portal and public track share the same reference',
-      'POD closes the continuum; delays surface in ops reports',
-    ],
-    steps: [
-      [
-        'Update milestones on the job',
-        'Ops maintain shipment status and the live timeline (map when Maps is configured) on Track & Trace.',
+    tagline: 'One status for operations, customer service and customers.',
+    meta: {
+      title: 'Shipment Tracking Software',
+      description:
+        'Update a milestone once and share it with your team, the customer portal and a public tracking page. Shipment tracking for air, sea, road and courier.',
+    },
+    title: 'One shipment status for everyone',
+    text: 'Operations updates the job once. Customer service, the customer portal and your public tracking page show the same progress.',
+    screen: 'film-track',
+    layout: 'rows',
+    rows: {
+      title: 'The same update in three places',
+      items: [
+        { screen: 'film-stages', title: 'On the job', text: 'Staff see milestones, dates and the history of the shipment, whichever freight mode it uses.' },
+        { screen: 'film-shipment', title: 'In the customer portal', text: 'Customers sign in to see progress, documents and invoices for their own shipments.' },
+        { screen: 'page-track', title: 'On public tracking', text: 'Anyone with the reference can check progress without signing in. Costs and internal notes are never shown.' },
       ],
-      [
-        'CS & portal visibility',
-        'Customer Service monitors tracking desks; invited customers track on the Customer Portal.',
+    },
+    steps: {
+      title: 'From departure to delivery',
+      items: [
+        ['Set the milestones', 'Each freight mode has its own list.'],
+        ['Record progress', 'Update the job as cargo moves.'],
+        ['Share it', 'The portal and tracking page show the new status.'],
+        ['Confirm delivery', 'Add proof of delivery and close the job.'],
       ],
-      [
-        'Public track / ingest',
-        'Share public Track or embeddable widget; ingest external positions (e.g. air MAWB track, tracking file upload) where used.',
+    },
+    problem: {
+      title: 'Give one answer to “where is my shipment?”',
+      before: [
+        'Customer service calls operations, and operations calls the agent',
+        'Customers hear different arrival dates from different people',
+        'Delays are noticed only when a delivery fails',
       ],
-      [
-        'POD & exceptions',
-        'Close with POD / delivery acknowledgement; surface delays in operations reports and dashboards.',
+      after: [
+        'The latest status is on the job for every team',
+        'Customers read the same dates as your staff',
+        'Delayed jobs appear in operations reports',
       ],
-    ],
-    features: [
-      ['Job Track & Trace', 'Milestones and movement on the operational file.'],
-      ['CS · portal · public track', 'One status story across staff and customers.'],
-      ['External ingest', 'MAWB track and tracking file upload where configured.'],
-      ['POD close-out', 'Delivery acknowledgement ends the continuum cleanly.'],
-    ],
-    metric: 'One status',
-    metricSub: 'ops, CS, portal and public track, same reference',
-    quote: 'Customer service stopped camping on the ops floor for status.',
-    quoteBy: 'CS Lead · Freight forwarder',
+    },
+    intro: { title: 'What is shipment tracking software?', text: 'It records each milestone of a shipment and shows the same status to your staff and customers. When operations updates the job, customer service and the customer see the change without another email.' },
+    explorer: {
+      title: 'Notice problems before the customer does',
+      text: 'Choose a topic to see it in the system.',
+      items: [
+        { screen: 'film-modes', title: 'The whole list at once', text: 'See the route, dates and freight mode of every active job, then open the one that needs attention.' },
+        { screen: 'page-notifications', title: 'Notifications', text: 'Departures, new documents and approvals appear for the people who need them.' },
+        { screen: 'page-reports', title: 'Exception reports', text: 'List delayed jobs and deliveries that have not been invoiced.' },
+      ],
+    },
+    gallery: {
+      title: 'The same tracking for every mode',
+      items: [
+        { screen: 'page-air-portal', title: 'Air shipments', text: 'From acceptance at the airport to departure, arrival and delivery.' },
+        { screen: 'page-land', title: 'Road shipments', text: 'From pickup to the border and the final address.' },
+      ],
+    },
+    tools: {
+      title: 'Ways to look up a shipment',
+      text: 'Customers can use the number they already have.',
+      items: [
+        ['list', 'Job number', 'The reference on your quotation, invoice or email.'],
+        ['file', 'Bill of lading or airway bill', 'The transport document number.'],
+        ['container', 'Container number', 'Useful for importers who follow several boxes.'],
+        ['map', 'A box on your website', 'Add the tracking box so visitors can search from your own pages.'],
+      ],
+    },
     related: ['air-freight', 'sea-freight', 'land-courier', 'documentation'],
     faqs: [
-      ['Is this GPS / SIM tracking?', 'Milestone and status tracking on the Kingfisher job, not a telematics product.'],
-      ['Can customers see status?', 'Yes via portal and public track / widget when rolled out.'],
-      ['Who updates milestones?', 'Operations owns updates; permissions control who can edit.'],
-      ['Does it work multi-modal?', 'Yes, milestones attach to whatever mode jobs you run.'],
-      ['How does it help sales?', 'Sales sees the same operational truth without a shadow tracker.'],
-      ['Alerts?', 'Exception and milestone visibility is the foundation; notification channels follow implementation.'],
+      ['Is this GPS tracking?', 'No. It tracks shipment milestones. It does not follow vehicles by satellite.'],
+      ['Can vessels and flights appear on a map?', 'Yes, when map and position data providers are connected to your account.'],
+      ['Can we put tracking on our own website?', 'Yes. There is a tracking page and a tracking box you can add to your site.'],
+      ['Who can update a milestone?', 'Staff whose role allows it, usually the operations team.'],
     ],
   },
   {
     slug: 'finance-accounts',
     name: 'Finance & Accounts',
-    cat: 'Business',
-    tagline:
-      'Job costing through invoicing, receivables, payables, and the ledger, finance linked directly to operational jobs.',
-    outcome:
-      'Job costing & P&L, sales / purchase invoices, credit / debit notes, AR / AP, payments, GL and financial statements on one continuum.',
-    stageKind: 'costLedger',
-    stageTitle: 'Job costing',
-    stageSub: 'SE-11802 · Margin 18.4% · Invoice ready',
-    stagePills: ['Job costing', 'Sales invoice', 'Purchase invoice', 'AR / AP', 'Payments', 'GL', 'P&L'],
-    before: [
-      'Costs re-typed from ops sheets into accounting',
-      'Invoices wait because nobody trusts the job P&L',
-      'AP and AR argue about which shipment an invoice belongs to',
+    tagline: 'Job costing, invoices, receivables, payables and the general ledger.',
+    meta: {
+      title: 'Freight Accounting Software',
+      description:
+        'Freight accounting software with job costing, sales and purchase invoices, receivables, payables, general ledger and financial statements in one system.',
+    },
+    title: 'Freight accounting that starts with the job',
+    text: 'Charges go from the job to the invoice and into the ledger, so accounts does not rebuild the numbers at month end.',
+    screen: 'film-profit',
+    layout: 'panel',
+    facts: [
+      ['Job profit', 'Sale, cost and margin on every charge'],
+      ['Receivables and payables', 'Open balances with the shipments behind them'],
+      ['General ledger', 'Vouchers, statements and VAT reports'],
     ],
-    after: [
-      'Cost and revenue on the job before billing',
-      'Sales and purchase invoices from operational truth',
-      'AR / AP, vouchers and GL statements without month-end archaeology',
-    ],
-    steps: [
-      [
-        'Cost the job',
-        'Capture costs and revenue on the job costing tab (templates / bulk cost where used); review job P&L before billing.',
+    problem: {
+      title: 'Trust the profit before you send the invoice',
+      before: [
+        'Costs are copied from operations sheets into accounts',
+        'Invoices wait while people check the job profit',
+        'Nobody is sure which shipment an invoice belongs to',
       ],
-      [
-        'Invoice from the job',
-        'Create sales invoice from the job (preferred), post → PDF → send; adjust with credit / debit notes and payment requests.',
+      after: [
+        'Operations and accounts use the same charges',
+        'Profit is visible while the job is still open',
+        'Every invoice carries its job number',
       ],
-      [
-        'Purchase invoices & AP',
-        'Raise purchase invoices from job costs or vendor submissions; post for AP.',
+    },
+    panel: {
+      title: 'The accounts you need to run the company',
+      text: 'Freight billing and company accounting work from the same records.',
+      screen: 'film-accounts',
+      points: [
+        ['Invoices', 'Sales and purchase invoices, credit notes and debit notes.'],
+        ['Payments', 'Receipts, payments, cheques and bank reconciliation.'],
+        ['Ageing', 'See who owes you, whom you owe, and for how long.'],
+        ['Statements', 'Trial balance, profit and loss, balance sheet and cash flow.'],
       ],
-      [
-        'AR / AP → ledger',
-        'Allocate payments, work aging, manage cheques / PDC and bank recon; post vouchers and maintain CoA.',
+    },
+    steps: {
+      title: 'From charge to statement',
+      items: [
+        ['Cost the job', 'Enter sale and cost for each charge.'],
+        ['Send the invoice', 'Create it from the job and send the PDF.'],
+        ['Check vendor bills', 'Review purchase invoices sent in by vendors.'],
+        ['Record payments', 'Match receipts and payments to open invoices.'],
+        ['Report', 'Produce statements from the posted entries.'],
       ],
-      [
-        'Statements & MIS',
-        'Run trial balance, P&L, balance sheet, cash flow and VAT / MIS packs, Quotation → Job → Costing → Invoice → Payment → Ledger → Report.',
+    },
+    intro: { title: 'What is freight accounting software?', text: 'It connects the charges on each shipment to invoices, payments and the general ledger. Accounts can explain every figure by opening the job behind it, and management can see profit without waiting for month end.' },
+    explorer: {
+      title: 'Follow one charge through accounts',
+      text: 'Choose a stage to see it in the system.',
+      items: [
+        { screen: 'film-costing', title: 'Cost the job', text: 'Operations enters what you sell and what you pay for each charge.' },
+        { screen: 'film-invoice', title: 'Invoice the customer', text: 'The sale lines become an invoice that carries the job number.' },
+        { screen: 'film-vendor-invoice', title: 'Receive the vendor’s bill', text: 'Vendors can send purchase invoices through their portal for your team to check.' },
+        { screen: 'page-reports', title: 'Report the result', text: 'Finance and management reports use the entries already posted.' },
       ],
-    ],
-    features: [
-      ['Job costing & P&L', 'Margin while the job is alive.'],
-      ['Sales & purchase invoices', 'Bill and AP from the operational record.'],
-      ['AR / AP · payments', 'Collections and payables with shipment context.'],
-      ['GL & statements', 'Product splits Finance vs Accounts; website tells one continuum.'],
-    ],
-    metric: 'Same-cycle',
-    metricSub: 'Quotation → Job → Costing → Invoice → Payment → Ledger → Report',
-    quote: 'Finance stopped asking ops to rebuild the shipment from emails at month end.',
-    quoteBy: 'Finance Head · Mid-market forwarder',
+    },
+    gallery: {
+      title: 'Get paid, and pay on time',
+      items: [
+        { screen: 'film-pay', title: 'Customers see what they owe', text: 'They open the invoice in the portal, download the PDF and pay online when you turn that on.' },
+        { screen: 'film-vendor-due', title: 'Vendors see what is due', text: 'They check due dates themselves, so fewer payment questions reach your team.' },
+      ],
+    },
+    tools: {
+      title: 'The daily work of a finance team',
+      text: 'Included with the ledger, not kept in separate files.',
+      items: [
+        ['scale', 'Bank reconciliation', 'Match the bank statement to your posted entries.'],
+        ['bill', 'Credit and debit notes', 'Correct an invoice without deleting its history.'],
+        ['alert', 'Post-dated cheques', 'See which cheques are due and when.'],
+        ['company', 'Companies and branches', 'Keep separate entities under one account.'],
+      ],
+    },
     related: ['reports', 'air-freight', 'sea-freight', 'nvocc'],
     faqs: [
-      [
-        'Are Finance and Accounts one module?',
-        'Paired on the marketing site as one continuum; in-product they split ops AR/AP docs vs GL.',
-      ],
-      ['Does this replace my GL?', 'Kingfisher owns job-level commercial truth; GL posting depends on your accounting setup.'],
-      ['Can we see per-job margin?', 'Yes, job costing is designed for shipment-level profitability.'],
-      ['Multi-currency?', 'Commercial fields support currencies configured in masters.'],
-      ['Vendor bills?', 'Payables link vendor costs back to jobs and vendors / portal.'],
-      ['Who can approve invoices?', 'Administration & Access controls approval permissions by role.'],
+      ['Does it replace our accounting system?', 'It can. KingFisher includes a general ledger, receivables, payables and financial statements. If you want to keep your current system, bring that to the demo.'],
+      ['Does it handle several currencies?', 'Yes. Charges can be entered in the currencies you set up, with an exchange rate.'],
+      ['Can customers pay online?', 'Yes, when you turn it on. A payment provider handles the checkout, and KingFisher records the receipt. It does not store full card numbers.'],
+      ['Who can approve an invoice?', 'You decide by role. Vendors can send invoices, but only your staff can approve and post them.'],
     ],
   },
   {
     slug: 'reports',
     name: 'Reports & Analytics',
-    cat: 'Business',
-    tagline:
-      'Turn operational and financial data into management reports, without stitching five spreadsheets.',
-    outcome:
-      'Report formats catalogue, ops KPI / exception packs, sales & quotation analytics, docs / NVOCC / HR reports, GL & MIS dashboards.',
-    stageKind: 'kpiCharts',
-    stageTitle: 'Ops & margin',
-    stageSub: 'This month · 412 jobs · Margin 16.2%',
-    stagePills: ['Catalogue', 'Ops KPI', 'Job finance', 'Aging', 'MIS', 'Export / PDF'],
-    before: [
-      'Every manager builds their own Excel dashboard',
-      'Numbers disagree between ops and finance',
-      'Exception reports arrive too late to help',
-    ],
-    after: [
-      'Catalogue formats filled from live quotations, jobs and invoices',
-      'Ops KPI, job finance and aging from the system of record',
-      'MIS and exports that feed exceptions back into ops and collections',
-    ],
-    steps: [
-      [
-        'Open Reports hub',
-        'Browse the report formats catalogue (quotation, AWB/BL, arrival notice, DO, invoice, WMS, ops lists, accounts).',
+    tagline: 'Operations, sales, finance and management reports from live records.',
+    meta: {
+      title: 'Freight Reporting and Analytics Software',
+      description:
+        'Freight reports on jobs, sales, voyages, receivables and profit, produced from the records your teams already keep. See KingFisher reporting in a demo.',
+    },
+    title: 'Freight reports from the work already recorded',
+    text: 'See job profit, unbilled work, sales and account balances without combining spreadsheets from each department.',
+    screen: 'page-reports',
+    layout: 'cards',
+    steps: {
+      title: 'How to run a report',
+      items: [
+        ['Choose a report', 'Browse by department or by document type.'],
+        ['Set the filters', 'Pick dates, branch, customer or freight mode where the report allows it.'],
+        ['Check the figures', 'The data comes from your current jobs and invoices.'],
+        ['Share it', 'Print, export or save it for next time.'],
       ],
-      [
-        'Generate from live data',
-        'Run a format from a live quotation, job or invoice so data fills automatically.',
+    },
+    cards: {
+      title: 'Reports for each team',
+      items: [
+        ['Operations', 'Job lists, exceptions, closed jobs and deliveries not yet invoiced.'],
+        ['Sales', 'Enquiries, quotations won and lost, and follow-ups.'],
+        ['NVOCC', 'Voyage lists, use of capacity and profit by trade lane.'],
+        ['Finance', 'Ageing, trial balance, profit and loss, balance sheet and VAT.'],
       ],
-      [
-        'Ops · sales · docs · NVOCC · HR',
-        'Run operations packs (DO not invoiced, job finance, exceptions, KPI, closed jobs, voyage lists) and module reports.',
+    },
+    panel: {
+      title: 'Start with the profit on each job',
+      text: 'Company totals are more useful when you can see the shipments behind them.',
+      screen: 'film-profit',
+      points: [
+        ['By charge', 'Find the line that lost money.'],
+        ['By job', 'Compare sale, cost and gross profit.'],
+        ['By customer', 'See which accounts bring in the profit.'],
+        ['By trade lane', 'Compare the routes you sell.'],
       ],
-      [
-        'Finance & GL analytics',
-        'Aging, overdue, trial balance, P&L, MIS dashboard and saved reports; export / print management packs.',
+    },
+    intro: { title: 'What is freight reporting software?', text: 'It turns jobs, quotations, invoices and voyages into reports without copying data between spreadsheets. Because the figures come from working records, a manager can move from a total to the shipment behind it.' },
+    explorer: {
+      title: 'Questions a report can answer',
+      text: 'Choose a question to see where the answer comes from.',
+      items: [
+        { screen: 'film-accounts', title: 'Who owes us money?', text: 'Ageing and open item reports show the balance for each customer and vendor.' },
+        { screen: 'film-modes', title: 'Which jobs need attention?', text: 'Operations lists show active, delayed and unbilled work.' },
+        { screen: 'page-voyages', title: 'Which sailings are worth running?', text: 'NVOCC reports compare space used and profit by voyage.' },
+        { screen: 'page-stock', title: 'What is in the warehouse?', text: 'Stock reports show quantities by item and location.' },
       ],
-    ],
-    features: [
-      ['Formats catalogue', 'Quotation, AWB/BL, AN, DO, invoice, WMS and ops lists.'],
-      ['Ops KPI · job finance', 'Exceptions and margin from live jobs.'],
-      ['Sales · docs · NVOCC · HR', 'Module reports without CSV sprawl as the primary path.'],
-      ['GL · MIS · export / PDF', 'Leadership packs from the same system of record.'],
-    ],
-    metric: 'One catalogue',
-    metricSub: 'ops and finance stop arguing about whose export is right',
-    quote: 'Monday reviews finally use the same figures the desks work in all week.',
-    quoteBy: 'CEO · Regional freight group',
+    },
+    gallery: {
+      title: 'Give each manager the right view',
+      items: [
+        { screen: 'page-users', title: 'Access by role', text: 'Sales can see its pipeline, while profit and account balances stay with the people you choose.' },
+        { screen: 'film-costing', title: 'Figures you can check', text: 'Open the job costing when a number in a report looks wrong.' },
+      ],
+    },
+    tools: {
+      title: 'Make reports easier to use every week',
+      text: 'Spend the meeting on decisions, not on finding the file.',
+      items: [
+        ['list', 'Report catalogue', 'Browse reports by department and document type.'],
+        ['approve', 'Saved reports', 'Keep the filters you use often.'],
+        ['chart', 'Management dashboard', 'See profitability and operations figures together.'],
+        ['files', 'Export and print', 'Send the result to people who do not use the system.'],
+      ],
+    },
     related: ['finance-accounts', 'tracking', 'air-freight', 'sea-freight'],
     faqs: [
-      ['Is this a full BI suite?', 'Focused on freight ops and commercial performance from Kingfisher data.'],
-      ['Can we export?', 'Yes, exports support offline needs; the platform remains source of truth.'],
-      ['Branch-level views?', 'Organization structure and job ownership feed branch reporting.'],
-      ['Real-time?', 'Reports reflect the operational data your teams maintain on jobs.'],
-      ['Custom KPIs?', 'Core freight KPIs ship in-product; deeper custom analytics via implementation.'],
-      ['Who gets access?', 'Permissions restrict sensitive margin and finance views.'],
+      ['Are the reports up to date?', 'They use the jobs, invoices and entries recorded at the time you run them.'],
+      ['Can we export reports?', 'Yes. You can print reports or export them.'],
+      ['Is every report included?', 'Available reports depend on the modules you use. Tell us which ones you rely on, and we will show them in the demo.'],
+      ['Can we limit who sees profit?', 'Yes. Access to reports and margins follows each person’s role.'],
     ],
   },
 ]
 
-
-export const PLATFORM_MODULE_BY_SLUG = Object.fromEntries(PLATFORM_MODULES.map(m => [m.slug, m])) as Record<string, PlatformModule>
+export const PLATFORM_MODULE_BY_SLUG = Object.fromEntries(
+  PLATFORM_MODULES.map((m) => [m.slug, m]),
+) as Record<string, PlatformModule | undefined>
 
 export function modulePath(slug: string) {
   return `/platform/${slug}`

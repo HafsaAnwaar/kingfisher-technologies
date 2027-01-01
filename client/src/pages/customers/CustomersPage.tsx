@@ -1,284 +1,46 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  BeforeAfter,
-  DemoCtaBand,
-  FaqList,
-  MkWrap,
-  PageHero,
-  SectionHead,
-} from '../../components/marketing/Marketing'
-import { SwapFrame, TickText, useInViewPlay, usePlayTick } from '../../components/marketing/motion'
-import { FeatureSplit, FinanceHud } from '../../components/marketing/LiveHud'
-import { SecurityPacketStage } from '../../components/marketing/stages/ArtifactStages'
-import '../../components/marketing/marketing.css'
-import '../../components/marketing/motion/motion.css'
-import '../../components/marketing/live-hud.css'
-import { CustomersArt } from '../../components/marketing/inner/HeroArt'
-
-const LOGOS = [
-  'Forwarder Co',
-  'Ocean Line Desk',
-  'Brokerage Hub',
-  'CFS North',
-  'Courier Net',
-  'Trade House',
-  'Gulf Agents',
-  'Portside Logistics',
-]
-
-const STORIES = [
-  {
-    title: 'Multi-modal forwarder',
-    body: 'Replaced five trackers with one job file across air and sea.',
-    tag: 'mode',
-  },
-  {
-    title: 'Ocean consolidator',
-    body: 'Voyage load lists and HBL status finally share a board.',
-    tag: 'mode',
-  },
-  {
-    title: 'Customs brokerage',
-    body: 'Importers see holds without calling the desk.',
-    tag: 'outcome',
-  },
-  {
-    title: 'CFS operator',
-    body: 'Receiving events feed the forwarder’s shipment timeline.',
-    tag: 'industry',
-  },
-  {
-    title: 'Regional courier',
-    body: 'Consignment volume with job-level costing discipline.',
-    tag: 'industry',
-  },
-  {
-    title: 'Importer network',
-    body: 'Fewer shadow trackers, status comes from the operator system.',
-    tag: 'outcome',
-  },
-] as const
-
-const FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'mode', label: 'By mode' },
-  { id: 'outcome', label: 'By outcome' },
-  { id: 'industry', label: 'By industry' },
-] as const
-
-function StoryTicker() {
-  const { ref, play } = useInViewPlay<HTMLDivElement>(0.2)
-  const tick = usePlayTick(play, 3200)
-  const story = STORIES[tick % STORIES.length]
-
-  return (
-    <div className="lf-mk-hcard" ref={ref} style={{ marginTop: 20 }}>
-      <div className="lf-mk-mile-k">Operator spotlight</div>
-      <SwapFrame swapKey={story.title} par={tick % 2 ? 'b' : 'a'}>
-        <div style={{ marginTop: 8, fontSize: 18, fontFamily: "'Instrument Serif', Georgia, serif" }}>
-          <TickText text={story.title} tick={tick} />
-        </div>
-        <p className="lf-mk-sub" style={{ marginTop: 8 }}>
-          {story.body}
-        </p>
-      </SwapFrame>
-    </div>
-  )
-}
+import { CustomerVoices } from '../../components/customer-voices/CustomerVoices'
+import { Hero } from '../../components/page/Hero'
+import { PageShell } from '../../components/page/PageShell'
+import { Pictures, Questions, Related } from '../../components/page/Sections'
+import { SOLUTIONS, solutionPath } from '../../content/solutions'
 
 export function CustomersPage() {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all')
-  const stories = useMemo(
-    () => (filter === 'all' ? STORIES : STORIES.filter((s) => s.tag === filter)),
-    [filter],
-  )
-  const logos = [...LOGOS, ...LOGOS]
-
   return (
-    <>
-      <PageHero
-        variant="editorial" fleet="sea" art={<CustomersArt stories={STORIES} />}
-        eyebrow="Customers"
-        title={
-          <>
-            Built for how freight desks <em>operate.</em>
-          </>
-        }
-        lede="Illustrative operator outcomes across forwarders, NVOCC desks, brokers, and logistics teams, not invented logo walls. Request a demo for a live walkthrough."
-        secondaryTo="/security"
-        secondaryLabel="Review security"
-        caps={['Forwarders', 'NVOCC desks', 'Brokers', 'Logistics teams']}
+    <PageShell
+      meta={{
+        title: 'Customers and Freight Operators',
+        description:
+          'See how freight forwarders, NVOCCs, brokers, warehouses and transport companies use KingFisher, and read what freight teams say about it.',
+      }}
+    >
+      <Hero
+        layout="center"
+        title="Made for companies that move freight"
+        text="KingFisher is used for forwarding, consolidation, customs, storage and delivery work."
+        more={{ to: '/solutions', label: 'See solutions' }}
       />
-      <section className="lf-mk-section lf-mk-flush">
-        <MkWrap>
-          <div className="lf-mk-stats">
-            <div className="lf-mk-stat">
-              <b>Multi-modal</b>
-              <span>Air · Sea · Land · Courier</span>
-            </div>
-            <div className="lf-mk-stat">
-              <b>1 job file</b>
-              <span>quotation to invoice</span>
-            </div>
-            <div className="lf-mk-stat">
-              <b>Tenant-ready</b>
-              <span>companies &amp; branches</span>
-            </div>
-          </div>
-          <div className="lf-mk-marq" aria-hidden="true">
-            <div className="lf-mk-marq-track">
-              {logos.map((name, i) => (
-                <span key={`${name}-${i}`}>{name}</span>
-              ))}
-            </div>
-          </div>
-          <StoryTicker />
-        </MkWrap>
-      </section>
-
-      <section className="lf-mk-section">
-        <MkWrap>
-          <SectionHead
-            eyebrow="Stories"
-            title={
-              <>
-                Operator scenarios and <em>outcomes.</em>
-              </>
-            }
-          />
-          <div className="lf-x-center">
-          <div className="lf-mk-filters">
-            {FILTERS.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                className={filter === item.id ? 'is-on' : undefined}
-                onClick={() => setFilter(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          </div>
-          <div className="lf-mk-cards" style={{ marginTop: 28 }}>
-            {stories.map((story) => (
-              <article className="lf-mk-card" key={story.title} style={{ cursor: 'default' }}>
-                <span className="cat">{FILTERS.find((f) => f.id === story.tag)?.label.replace('By ', '')}</span>
-                <h3>{story.title}</h3>
-                <p>{story.body}</p>
-              </article>
-            ))}
-          </div>
-        </MkWrap>
-      </section>
-
-      <FeatureSplit
-        eyebrow="Finance close"
-        title={
-          <>
-            From job charges to <em>posted invoices</em>
-          </>
-        }
-        body={
-          <>
-            <p>
-              Operator outcomes show up when costing, invoices, and receipts stay on the same
-              continuum as the shipment, including online pay recorded via a payment provider.
-            </p>
-          </>
-        }
-        secondaryTo="/features/finance"
-        secondaryLabel="Financial management"
-        metrics="• AR / AP · Ledger · Job GP · No card vault claims"
-        panel={<FinanceHud />}
-        reverse
-      />
-
-      <BeforeAfter
-        eyebrow="Before / after"
-        title={
-          <>
-            What changes when the job is the system of <em>record.</em>
-          </>
-        }
-        beforeTitle="Before"
-        afterTitle="After"
-        before={[
-          'Status lives in chat',
-          'Docs drift from the shipment',
-          'Finance rebuilds P&L at month end',
-        ]}
-        after={[
-          'Milestones on the job',
-          'Documents attached once',
-          'Costing follows the shipment',
+      <CustomerVoices />
+      <Pictures
+        title="What teams change first"
+        items={[
+          { screen: 'film-stages', title: 'One job file', text: 'Sales, operations and accounts stop keeping separate versions of the same shipment.', to: '/features/operations' },
+          { screen: 'film-shipment', title: 'Fewer status calls', text: 'Customers check progress and download documents in their portal.', to: '/portals/customer' },
+          { screen: 'page-documents', title: 'Documents in one place', text: 'Papers are attached to the shipment, with access set for each file.', to: '/features/documents' },
+          { screen: 'film-invoice', title: 'Invoices from the job', text: 'Accounts bills the charges that operations has already recorded.', to: '/features/finance' },
         ]}
       />
-
-      <section className="lf-mk-section">
-        <MkWrap>
-          <SectionHead
-            eyebrow="Security"
-            title={
-              <>
-                Tenant isolation and role-based <em>access.</em>
-              </>
-            }
-            sub={
-              <>
-                Companies, tenants and permissions keep forwarder networks governed, SuperAdmin,
-                Tenant Admin and staff roles stay separated. Full verified claims live on the{' '}
-                <Link to="/security">Security &amp; Privacy</Link> page.
-              </>
-            }
-          />
-          <SecurityPacketStage />
-          <div className="lf-mk-stats">
-            <div className="lf-mk-stat">
-              <b>RBAC</b>
-              <span>Users · roles · permissions</span>
-            </div>
-            <div className="lf-mk-stat">
-              <b>Tenants</b>
-              <span>Isolated operating companies</span>
-            </div>
-            <div className="lf-mk-stat">
-              <b>Audit</b>
-              <span>Operational accountability</span>
-            </div>
-          </div>
-        </MkWrap>
-      </section>
-
-      <FaqList
-        title={
-          <>
-            Questions about Kingfisher <em>customers</em>
-          </>
-        }
-        faqs={[
-          [
-            'Who uses Kingfisher?',
-            'Freight forwarders, NVOCC operators, customs brokers, CFS/warehouse operators, transporters and courier companies, plus shippers working through those operators.',
-          ],
-          [
-            'What results do teams aim for?',
-            'One job file per shipment, fewer status chases, cleaner documentation, and finance that does not rebuild ops from scratch.',
-          ],
-          [
-            'Can I speak to a reference?',
-            'Reference conversations are arranged during evaluation after demos, ask via Contact.',
-          ],
+      <Related
+        title="Find your type of company"
+        links={SOLUTIONS.map((s) => ({ to: solutionPath(s.slug), label: s.name, note: s.tagline }))}
+      />
+      <Questions
+        title="Before you decide"
+        items={[
+          ['Can we speak to a customer?', 'Ask us after your demo. We will check whether a company with similar work is able to talk to you.'],
+          ['Can you show our own process?', 'Yes. Tell us about a typical shipment when you book, and we will use it in the demo.'],
+          ['What should we prepare?', 'Bring a recent job, the documents you issue and the reports you rely on.'],
         ]}
       />
-      <DemoCtaBand
-        title={
-          <>
-            See how operators run on <em>Kingfisher.</em>
-          </>
-        }
-      />
-    </>
+    </PageShell>
   )
 }

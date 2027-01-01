@@ -77,7 +77,7 @@ export function CustomerVoices() {
         <header className="lf-sk-head">
           <div className="lf-sk-eyebrow lf-vr">Customer voices</div>
           <h2 className="lf-sk-h lf-vr" id="lf-voices-title" style={{ animationDelay: '80ms' }}>
-            <span>Hear from the people</span>
+            <span>Hear from the people</span>{' '}
             <em>who run freight.</em>
           </h2>
           <p className="lf-sk-sub lf-vr" style={{ animationDelay: '160ms' }}>
@@ -92,6 +92,8 @@ export function CustomerVoices() {
           role="group"
           aria-roledescription={multi ? 'carousel' : undefined}
           aria-label="Customer testimonials"
+          onFocus={() => setHover(true)}
+          onBlur={() => setHover(false)}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => {
             lastAction.current = Date.now()
@@ -103,7 +105,8 @@ export function CustomerVoices() {
             <div className={`lf-vid lf-tk-${vpar}`}>
               {voice.avatar ? (
                 <span className="lf-vlogo is-logo" style={{ borderColor: bd }} aria-hidden="true">
-                  <img src={voice.avatar} alt="" width={76} height={76} />
+                  <img className="kf-on-light" src={voice.avatar} alt="" width={76} height={76} />
+                  <img className="kf-on-dark" src={voice.avatarDark} alt="" width={76} height={76} />
                 </span>
               ) : (
                 <span className="lf-vlogo" style={{ borderColor: bd, color: text }} aria-hidden="true">
@@ -174,13 +177,12 @@ export function CustomerVoices() {
                     type="button"
                     key={item.id}
                     className={i === vi ? 'lf-vdot is-on' : 'lf-vdot'}
-                    style={{
-                      backgroundColor: i === vi ? voice.accent : 'var(--lf-border-strong)',
-                    }}
                     aria-label={`Show testimonial ${i + 1}: ${item.role}`}
                     aria-pressed={i === vi}
                     onClick={() => showVoice(i)}
-                  />
+                  >
+                    <i style={{ backgroundColor: i === vi ? voice.accent : 'var(--lf-border-strong)' }} />
+                  </button>
                 ))}
               </div>
               <button

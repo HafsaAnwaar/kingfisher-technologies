@@ -1,113 +1,78 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Arrow, DemoCtaBand, MkWrap, PageHero } from '../../components/marketing/Marketing'
-import { CustomsHud, FeatureSplit } from '../../components/marketing/LiveHud'
-import { LiveOpsStage } from '../../components/marketing/stages/LiveOpsStage'
-import '../../components/marketing/motion'
-import { PLATFORM_MODULES } from '../../content/platform-modules'
+import {
+  Anchor,
+  Bike,
+  Building2,
+  Globe,
+  Network,
+  Stamp,
+  Truck,
+  Warehouse,
+  type LucideIcon,
+} from 'lucide-react'
+import { Hero } from '../../components/page/Hero'
+import { PageShell } from '../../components/page/PageShell'
+import { Cards, Compare, Pictures } from '../../components/page/Sections'
 import { SOLUTIONS, solutionPath } from '../../content/solutions'
-import '../../components/marketing/marketing.css'
-import '../../components/marketing/live-hud.css'
-import { SolutionsHubArt } from '../../components/marketing/inner/HeroArt'
+
+const ICONS: Record<string, LucideIcon> = {
+  'freight-forwarders': Globe,
+  'logistics-companies': Network,
+  'nvocc-operators': Anchor,
+  'customs-brokers': Stamp,
+  'cfs-warehouse': Warehouse,
+  'importers-exporters': Building2,
+  transporters: Truck,
+  'courier-companies': Bike,
+}
 
 export function SolutionsHubPage() {
-  const [selected, setSelected] = useState(0)
-  const current = SOLUTIONS[selected] ?? SOLUTIONS[0]
-  const preview = useMemo(() => {
-    if (!current) return null
-    return (
-      current.modules
-        .map((id) => PLATFORM_MODULES.find((m) => m.slug === id))
-        .find(Boolean) ?? null
-    )
-  }, [current])
-
   return (
-    <>
-      <PageHero
-        variant="split" fleet="mix" art={<SolutionsHubArt items={SOLUTIONS} />}
-        eyebrow="Solutions"
-        title={
-          <>
-            Built for how <em>you operate.</em>
-          </>
-        }
-        lede="Forwarders, NVOCC operators, customs brokers, CFS, shippers, transporters and courier companies, each with a recommended Kingfisher stack."
-        secondaryTo="/platform"
-        secondaryLabel="Explore platform"
-        caps={SOLUTIONS.slice(0, 4).map((s) => s.name)}
+    <PageShell
+      meta={{
+        title: 'Freight and Logistics Software Solutions',
+        description:
+          'Freight software for forwarders, NVOCCs, customs brokers, warehouses, transporters, couriers and logistics companies. Find the setup for your operation.',
+      }}
+    >
+      <Hero
+        layout="center"
+        title="Find the setup that fits your operation"
+        text="A customs broker and an NVOCC do different work. See which parts of KingFisher each type of company uses."
+        more={{ to: '/platform', label: 'See the platform' }}
       />
-      <section className="lf-mk-section lf-mk-flush">
-        <MkWrap>
-          <div className="lf-mk-hub-layout">
-            <div className="lf-mk-cards" style={{ marginTop: 0 }}>
-              {SOLUTIONS.map((s, index) => (
-                <Link
-                  className={index === selected ? 'lf-mk-card is-sel' : 'lf-mk-card'}
-                  to={solutionPath(s.slug)}
-                  key={s.slug}
-                  onMouseEnter={() => setSelected(index)}
-                  onFocus={() => setSelected(index)}
-                >
-                  <span className="cat">Solution</span>
-                  <h3>{s.name}</h3>
-                  <p>{s.tagline}</p>
-                  <p style={{ marginTop: 8, fontSize: 12, color: 'var(--lf-accent-text)' }}>
-                    {s.dayBeats[0]?.[0]} → {s.dayBeats[s.dayBeats.length - 1]?.[0]}
-                  </p>
-                  <span className="lf-x-cardgo" aria-hidden="true">
-                    <Arrow size={16} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-            {preview ? (
-              <div className="lf-mk-preview-panel">
-                <LiveOpsStage
-                  stageKind={preview.stageKind}
-                  title={preview.stageTitle}
-                  sub={preview.stageSub}
-                  pills={preview.stagePills}
-                  tall
-                  showRail={false}
-                  slug={preview.slug}
-                  swapKey={`${current?.slug}-${preview.slug}`}
-                />
-              </div>
-            ) : null}
-          </div>
-        </MkWrap>
-      </section>
-
-      <FeatureSplit
-        eyebrow="Customs & clearance"
-        title={
-          <>
-            Stage machines for every <em>file</em>
-          </>
-        }
-        body={
-          <>
-            <p>
-              Operator solutions share one idea: Sales, Ops, Docs, and Accounts know their stage on
-              the same record, whether you clear imports or run multi-modal forwarding.
-            </p>
-          </>
-        }
-        secondaryTo="/solutions/customs-brokers"
-        secondaryLabel="Customs brokers"
-        metrics="• Quotation → Filing → Duty → Release → Invoice"
-        panel={<CustomsHud />}
-        reverse
+      <Cards
+        title="Choose your type of company"
+        columns={4}
+        items={SOLUTIONS.map((s) => ({
+          title: s.name,
+          text: s.tagline,
+          Icon: ICONS[s.slug],
+          to: solutionPath(s.slug),
+        }))}
       />
-
-      <DemoCtaBand
-        title={
-          <>
-            Find the stack for your <em>desk.</em>
-          </>
-        }
+      <Compare
+        title="What every operation has in common"
+        text="Whatever you move, the same problems appear when each department keeps its own records."
+        before={[
+          'The same shipment is entered in several places',
+          'Customers wait while staff look for an answer',
+          'Finished work is invoiced late, or missed',
+        ]}
+        after={[
+          'Departments share one job record',
+          'Customers check progress for themselves',
+          'Unbilled jobs can be listed at any time',
+        ]}
       />
-    </>
+      <Pictures
+        title="The same system, set up for different work"
+        items={[
+          { screen: 'film-sea', title: 'A forwarder’s sea job', text: 'Vessel, containers, documents and charges for one customer.', to: '/platform/sea-freight' },
+          { screen: 'page-voyages', title: 'An NVOCC’s voyages', text: 'Sailings with dates, bookings and capacity.', to: '/platform/nvocc' },
+          { screen: 'page-customs', title: 'A broker’s clearance job', text: 'Checklist, declaration, queries and release.', to: '/platform/customs' },
+          { screen: 'page-asn', title: 'A warehouse’s arrivals', text: 'Expected cargo with customer and job numbers.', to: '/platform/warehouse' },
+        ]}
+      />
+    </PageShell>
   )
 }

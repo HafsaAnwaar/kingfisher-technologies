@@ -1,0 +1,531 @@
+{
+  "home-hero-port-dusk": {
+    "width": 1536,
+    "height": 864,
+    "widths": [
+      1024,
+      1536
+    ]
+  },
+  "home-hero-port-sunrise": {
+    "width": 1810,
+    "height": 1018,
+    "widths": [
+      1024,
+      1536
+    ]
+  },
+  "app-costing-phone": {
+    "width": 712,
+    "height": 840,
+    "widths": [
+      480,
+      712
+    ]
+  },
+  "app-costing": {
+    "width": 2160,
+    "height": 982,
+    "widths": [
+      640,
+      1150,
+      2160
+    ]
+  },
+  "app-customer-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-customer": {
+    "width": 2288,
+    "height": 1040,
+    "widths": [
+      640,
+      1150,
+      2200
+    ]
+  },
+  "app-documents-phone": {
+    "width": 712,
+    "height": 840,
+    "widths": [
+      480,
+      712
+    ]
+  },
+  "app-documents": {
+    "width": 2112,
+    "height": 960,
+    "widths": [
+      640,
+      1150,
+      2112
+    ]
+  },
+  "app-invoice-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-invoice": {
+    "width": 2072,
+    "height": 942,
+    "widths": [
+      640,
+      1150,
+      2072
+    ]
+  },
+  "app-job-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-job": {
+    "width": 2084,
+    "height": 948,
+    "widths": [
+      640,
+      1150,
+      2084
+    ]
+  },
+  "app-quotation-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-quotation": {
+    "width": 2224,
+    "height": 1012,
+    "widths": [
+      640,
+      1150,
+      2200
+    ]
+  },
+  "app-tracking-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-tracking": {
+    "width": 2480,
+    "height": 1128,
+    "widths": [
+      640,
+      1150,
+      2200
+    ]
+  },
+  "app-vendor-phone": {
+    "width": 800,
+    "height": 944,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "app-vendor": {
+    "width": 2288,
+    "height": 1040,
+    "widths": [
+      640,
+      1150,
+      2200
+    ]
+  },
+  "film-accounts": {
+    "width": 2277,
+    "height": 1470,
+    "widths": [
+      900,
+      1500,
+      2277
+    ]
+  },
+  "film-air": {
+    "width": 2160,
+    "height": 1395,
+    "widths": [
+      900,
+      1500,
+      2160
+    ]
+  },
+  "film-costing": {
+    "width": 2526,
+    "height": 1629,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-invoice": {
+    "width": 2160,
+    "height": 1395,
+    "widths": [
+      900,
+      1500,
+      2160
+    ]
+  },
+  "film-modes": {
+    "width": 2700,
+    "height": 1743,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-pay": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-profit": {
+    "width": 2544,
+    "height": 1641,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-quote": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-sea": {
+    "width": 2160,
+    "height": 1395,
+    "widths": [
+      900,
+      1500,
+      2160
+    ]
+  },
+  "film-shipment": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-stages": {
+    "width": 2250,
+    "height": 1452,
+    "widths": [
+      900,
+      1500,
+      2250
+    ]
+  },
+  "film-track": {
+    "width": 1920,
+    "height": 1238,
+    "widths": [
+      900,
+      1500,
+      1920
+    ]
+  },
+  "film-vendor-due": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-vendor-invoice": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "film-vendor-jobs": {
+    "width": 2400,
+    "height": 1548,
+    "widths": [
+      900,
+      1500,
+      2400
+    ]
+  },
+  "page-air-costing": {
+    "width": 1670,
+    "height": 1078,
+    "widths": [
+      700,
+      1200,
+      1670
+    ]
+  },
+  "page-air-documents": {
+    "width": 2212,
+    "height": 1428,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-air-invoice": {
+    "width": 1490,
+    "height": 962,
+    "widths": [
+      700,
+      1200,
+      1490
+    ]
+  },
+  "page-air-portal": {
+    "width": 1520,
+    "height": 980,
+    "widths": [
+      700,
+      1200,
+      1520
+    ]
+  },
+  "page-air-profit": {
+    "width": 1770,
+    "height": 1142,
+    "widths": [
+      700,
+      1200,
+      1770
+    ]
+  },
+  "page-asn": {
+    "width": 2250,
+    "height": 1453,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-bookings": {
+    "width": 2250,
+    "height": 1453,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-containers": {
+    "width": 1490,
+    "height": 962,
+    "widths": [
+      700,
+      1200,
+      1490
+    ]
+  },
+  "page-customs-documents": {
+    "width": 2212,
+    "height": 1428,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-customs": {
+    "width": 1800,
+    "height": 1162,
+    "widths": [
+      700,
+      1200,
+      1800
+    ]
+  },
+  "page-dispatch": {
+    "width": 1800,
+    "height": 1162,
+    "widths": [
+      700,
+      1200,
+      1800
+    ]
+  },
+  "page-documents": {
+    "width": 1486,
+    "height": 960,
+    "widths": [
+      700,
+      1200,
+      1486
+    ]
+  },
+  "page-land-costing": {
+    "width": 1670,
+    "height": 1078,
+    "widths": [
+      700,
+      1200,
+      1670
+    ]
+  },
+  "page-land-documents": {
+    "width": 1770,
+    "height": 1142,
+    "widths": [
+      700,
+      1200,
+      1770
+    ]
+  },
+  "page-land": {
+    "width": 1800,
+    "height": 1163,
+    "widths": [
+      700,
+      1200,
+      1800
+    ]
+  },
+  "page-loadlist": {
+    "width": 1784,
+    "height": 1150,
+    "widths": [
+      700,
+      1200,
+      1784
+    ]
+  },
+  "page-notifications": {
+    "width": 2013,
+    "height": 1297,
+    "widths": [
+      700,
+      1200,
+      2013
+    ]
+  },
+  "page-receipts": {
+    "width": 1800,
+    "height": 1162,
+    "widths": [
+      700,
+      1200,
+      1800
+    ]
+  },
+  "page-reports": {
+    "width": 2175,
+    "height": 1403,
+    "widths": [
+      700,
+      1200,
+      2175
+    ]
+  },
+  "page-stock": {
+    "width": 2250,
+    "height": 1452,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-storage": {
+    "width": 1780,
+    "height": 1148,
+    "widths": [
+      700,
+      1200,
+      1780
+    ]
+  },
+  "page-tariffs": {
+    "width": 1784,
+    "height": 1150,
+    "widths": [
+      700,
+      1200,
+      1784
+    ]
+  },
+  "page-track": {
+    "width": 1060,
+    "height": 684,
+    "widths": [
+      700,
+      1060
+    ]
+  },
+  "page-users": {
+    "width": 2250,
+    "height": 1453,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-voyage": {
+    "width": 1925,
+    "height": 1242,
+    "widths": [
+      700,
+      1200,
+      1925
+    ]
+  },
+  "page-voyages": {
+    "width": 2250,
+    "height": 1453,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  },
+  "page-warehouse": {
+    "width": 2225,
+    "height": 1435,
+    "widths": [
+      700,
+      1200,
+      2200
+    ]
+  }
+}
